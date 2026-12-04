@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F97316"/>
+      <stop offset="55%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#C2410C"/>
+    </linearGradient>
+    <linearGradient id="capsule" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
+  <rect x="9.5" y="9.5" width="237" height="237" rx="54.5" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3"/>
+
+  <!-- Two overlapping relay arcs (handoff motion) -->
+  <path d="M62 162 C62 104, 118 76, 174 88" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M194 94 C194 152, 138 180, 82 168" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- Central warm handoff capsule -->
+  <g transform="rotate(-30 128 128)">
+    <rect x="74" y="102" width="108" height="52" rx="26" fill="url(#capsule)"/>
+    <line x1="128" y1="102" x2="128" y2="154" stroke="#EA580C" stroke-width="6"/>
+    <circle cx="101" cy="128" r="10" fill="#EA580C"/>
+    <path d="M144 118 L158 128 L144 138" fill="none" stroke="#EA580C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

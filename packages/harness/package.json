@@ -1,0 +1,50 @@
+{
+  "name": "dsh-warmpass",
+  "version": "0.1.0",
+  "description": "Switch coding agents without the cold start — cross-agent live workspace handoff capsule for Cursor, DeepSeek Harness, VS Code, and Antigravity.",
+  "homepage": "https://zhiyuanv.com/software.html",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhiyuanvision-lang/WarmPass.git",
+    "directory": "packages/harness"
+  },
+  "author": "Zhiyuan Vision (北京智元视界科技有限公司)",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "handoff",
+    "context-compaction",
+    "cursor",
+    "deepseek-harness",
+    "vscode",
+    "antigravity",
+    "mcp",
+    "ml-research"
+  ],
+  "type": "module",
+  "engines": {
+    "dsh": ">=0.2.0-0 <1.0.0"
+  },
+  "exports": {
+    ".": "./host.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "host.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "LICENSE.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "warmpass-marketplace",
+  "plugins": [
+    {
+      "name": "warmpass",
+      "source": "./packages/claude-plugin",
+      "version": "0.1.0"
+    }
+  ]
+}

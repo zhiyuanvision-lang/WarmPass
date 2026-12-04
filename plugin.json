@@ -1,0 +1,27 @@
+{
+  "name": "warmpass",
+  "displayName": "WarmPass",
+  "version": "0.1.0",
+  "description": "Switch coding agents without the cold start — cross-agent live workspace handoff capsule for Cursor, DeepSeek Harness, VS Code, and Antigravity.",
+  "author": {
+    "name": "Zhiyuan Vision",
+    "email": "contact@zhiyuanv.com",
+    "url": "https://zhiyuanv.com"
+  },
+  "homepage": "https://zhiyuanv.com/software.html",
+  "repository": "https://github.com/zhiyuanvision-lang/WarmPass",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "keywords": [
+    "handoff",
+    "context-compaction",
+    "cursor",
+    "deepseek-harness",
+    "vscode",
+    "antigravity",
+    "mcp",
+    "ml-research"
+  ],
+  "skills": [
+    "./skills/warmpass"
+  ]
+}
