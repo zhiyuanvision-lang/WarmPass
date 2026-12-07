@@ -1,4 +1,4 @@
-# WarmPass (Claude Code Full Local Mod)
+# Cross-Agent Live Handoff · WarmPass
 
 Full local plugin package for Claude Code (including bundled `bin/warmpass.cjs` and `.mcp.json`).
 

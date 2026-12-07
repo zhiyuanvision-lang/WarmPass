@@ -10925,6 +10925,7 @@ var package_default = {
     build: "yunfan-release manifests && node scripts/build.mjs && yunfan-release package",
     typecheck: "tsc --noEmit",
     test: "npm run build && node --test test/*.test.ts",
+    "test:platform": "node ../../packages/kit-test/bin/yunfan-test.mjs",
     "test:hosts": "node --test scripts/test-hosts-local.mjs",
     "test:e2e": "node --test scripts/test-browser-e2e.mjs",
     "test:real": "npm run package:release && npm run test:hosts && npm run test:e2e",

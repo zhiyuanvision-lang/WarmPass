@@ -1,4 +1,4 @@
-# WarmPass（DeepSeek Harness 跨端工作现场热接力插件）
+# 跨端工作现场热接力 · WarmPass
 
 换智能体不用从头再来，也不用为旧对话再付一遍 Token。做到一半从 Cursor、Claude Code、Codex、VS Code 或 Antigravity 换到 DeepSeek Harness 时，WarmPass 只读读取上一个智能体的本机会话日志，在本机整理成不超过 1,500 Token 的接力胶囊（当前目标、已定的约束、试过不行的做法、未提交的文件、下一步），审阅后交给 Harness。新智能体不用重读仓库、重踩旧坑，你也不用把动辄几十万 Token 的旧对话整段贴进去。
 
