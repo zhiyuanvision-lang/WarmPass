@@ -2,7 +2,7 @@
 
 **Switch coding agents without the cold start, and without paying for the old conversation twice.**
 
-![WarmPass 3-Second Handoff Review Console](https://www.zhiyuanv.com/gifs/demo-warmpass-en.gif)
+![Cross-Agent Live Handoff · WarmPass — Antigravity to Claude Code 2-Step Pick & Resume](https://www.zhiyuanv.com/gifs/demo-warmpass-en.gif)
 
 When a rate limit, a used-up quota or a better model for the next step makes you change agents mid-task, the new agent either starts cold (re-reads the repository, repeats what already failed) or gets a pasted transcript that is often hundreds of thousands of tokens' worth of text.
 
