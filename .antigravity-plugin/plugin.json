@@ -1,0 +1,32 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "warmpass",
+  "displayName": "Cross-Agent Live Handoff · WarmPass",
+  "version": "0.1.1",
+  "description": "Switch coding agents without the cold start — cross-agent live workspace handoff capsule for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Use WarmPass in the current workspace",
+    "Run WarmPass on this project and open the interactive view"
+  ],
+  "author": {
+    "name": "Zhiyuan Vision",
+    "email": "contact@zhiyuanv.com",
+    "url": "https://zhiyuanv.com"
+  },
+  "homepage": "https://zhiyuanv.com/software.html",
+  "repository": "https://github.com/zhiyuanvision-lang/WarmPass",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "keywords": [
+    "handoff",
+    "context-compaction",
+    "cursor",
+    "claude-code",
+    "codex",
+    "deepseek-harness",
+    "vscode",
+    "antigravity",
+    "mcp",
+    "ml-research"
+  ]
+}
