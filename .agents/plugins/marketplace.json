@@ -5,7 +5,29 @@
       "name": "warmpass",
       "source": "./packages/claude-plugin",
       "version": "0.1.2",
-      "description": "Switch coding agents without the cold start or a pasted transcript: WarmPass turns the last session's local log into a handoff capsule under 1,500 tokens — goal, decisions, dead ends, next step — for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code and Antigravity."
+      "description": "Switch coding agents without the cold start or a pasted transcript: WarmPass turns the last session's local log into a handoff capsule under 1,500 tokens — goal, decisions, dead ends, next step — for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code and Antigravity.",
+      "keywords": [
+        "handoff",
+        "agent-handoff",
+        "session-handoff",
+        "context-compaction",
+        "context-engineering",
+        "rate-limit",
+        "ai-agents",
+        "cursor",
+        "claude-code",
+        "codex",
+        "deepseek-harness",
+        "vscode",
+        "antigravity",
+        "windsurf",
+        "specstory",
+        "repomix",
+        "mcp",
+        "mcp-server",
+        "ml-research",
+        "warmpass"
+      ]
     }
   ],
   "owner": {
