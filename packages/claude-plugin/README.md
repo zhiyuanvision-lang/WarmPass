@@ -2,12 +2,6 @@
 
 Switch coding agents without the cold start — rescue and inject `< 1,500 Tokens` cross-agent live workspace handoff capsules across Cursor, DeepSeek Harness, VS Code, Claude Code, and Antigravity.
 
-## Full Local Setup (MCP Server + Review UI)
+## Documentation & Host Integrations
 
-This directory package provides the WarmPass agent skill. To enable the local MCP tools (`warmpass_peek`, `warmpass_pull`) and the 3-second review panel, run:
-
-```bash
-npx -y warmpass-mcp@latest install --claude
-```
-
-See https://github.com/zhiyuanvision-lang/WarmPass for documentation and other host integrations.
+This directory package provides the declarative WarmPass agent skill. For full documentation, review panel workflows, and IDE integrations, visit https://zhiyuanv.com/software.html#warmpass and https://github.com/zhiyuanvision-lang/WarmPass.

@@ -1,0 +1,15 @@
+{
+  "warmpass.openReview.title": "WarmPass: Open the Handoff Review",
+  "warmpass.pullAndInject.title": "WarmPass: Pull Another Agent's Session into This Chat",
+  "walkthrough.title": "Get Started with WarmPass Parallel-Session Handoff in 30s",
+  "walkthrough.description": "Running multiple parallel AI chats in one repo? List, pick by number or #shortId, and resume in < 1,500 tokens — 100% locally.",
+  "walkthrough.stepList.title": "1. List Parallel Chats in One Sentence",
+  "walkthrough.stepList.description": "In your new coding agent (Claude Code, Cursor, Codex, DeepSeek Harness, VS Code, or Antigravity), ask: \"Use WarmPass to list recent parallel sessions in this repository\" to see numbered session cards.",
+  "walkthrough.stepList.media": "walkthroughs/step-list.en.md",
+  "walkthrough.stepPick.title": "2. Pick by Number or #shortId & Resume Without Cold Start",
+  "walkthrough.stepPick.description": "Reply \"Continue session #1: <your next goal>\" (or pass the 8-char #shortId). WarmPass distills locked decisions, dead ends, and scoped dirty files so the agent starts coding immediately.",
+  "walkthrough.stepPick.media": "walkthroughs/step-pick.en.md",
+  "walkthrough.stepReview.title": "3. Switch Sessions & Prune Dead Ends in the 3s Console",
+  "walkthrough.stepReview.description": "Open the local review console to switch parallel sessions from the dropdown, untick poisoned dead ends, and copy live-filled 2-step prompts.\n[Open Handoff Review Console](command:warmpass.openReview)",
+  "walkthrough.stepReview.media": "walkthroughs/step-review.en.md"
+}

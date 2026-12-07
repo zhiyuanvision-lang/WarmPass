@@ -4,7 +4,12 @@
     {
       "name": "warmpass",
       "source": "./packages/claude-plugin",
-      "version": "0.1.0"
+      "version": "0.1.1",
+      "description": "Switch coding agents without the cold start — cross-agent live workspace handoff capsule for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity."
     }
-  ]
+  ],
+  "owner": {
+    "name": "Zhiyuan Vision",
+    "email": "contact@zhiyuanv.com"
+  }
 }

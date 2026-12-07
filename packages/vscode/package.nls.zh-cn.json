@@ -1,0 +1,15 @@
+{
+  "warmpass.openReview.title": "WarmPass: 打开 3 秒防毒审阅面板",
+  "warmpass.pullAndInject.title": "WarmPass: 提取外部现场并注入当前会话",
+  "walkthrough.title": "30 秒上手 WarmPass 多窗口跨智能体精准热接力",
+  "walkthrough.description": "同一个项目同时开多个 Agent 对话也不串台：两步「先列后选」精确点名接力，100% 本机只读提取 < 1,500 Tokens 精炼胶囊。",
+  "walkthrough.stepList.title": "1. 先列候选：一句话看清同项目所有并行会话",
+  "walkthrough.stepList.description": "切换到新智能体（如 Claude Code、Cursor、Codex、DeepSeek Harness 或 Antigravity）后，直接发送：「用 WarmPass 列出当前仓库最近的并行会话」，AI 会展示带宿主、活跃时间、标题摘要与修改目录的编号卡片。",
+  "walkthrough.stepList.media": "walkthroughs/step-list.zh-cn.md",
+  "walkthrough.stepPick.title": "2. 点名继续：按序号或 #短ID 精确锁定目标现场",
+  "walkthrough.stepPick.description": "无需复制冗长 UUID，直接回复：「接第 1 条继续做：<你的下一步任务>」（或点名 #8位短ID），WarmPass 立即注入已锁架构约束与避坑死胡同，省去 95%+ 冷启动上下文。",
+  "walkthrough.stepPick.media": "walkthroughs/step-pick.zh-cn.md",
+  "walkthrough.stepReview.title": "3. 可视化审阅：下拉切换并行会话与 3 秒防毒勾选",
+  "walkthrough.stepReview.description": "打开本机 3 秒审阅台，可在顶部下拉框自由切换并行会话源、取消勾选旧模型的走偏死胡同，并一键复制动态预填好的两步对话口令。\n[打开 3 秒防毒审阅台](command:warmpass.openReview)",
+  "walkthrough.stepReview.media": "walkthroughs/step-review.zh-cn.md"
+}

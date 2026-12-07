@@ -1,8 +1,8 @@
 {
   "name": "warmpass",
-  "displayName": "WarmPass — Cross-Agent Live Handoff",
-  "version": "0.1.0",
-  "description": "Switch coding agents without the cold start — cross-agent live workspace handoff capsule for Cursor, DeepSeek Harness, VS Code, and Antigravity.",
+  "displayName": "Cross-Agent Live Handoff · WarmPass",
+  "version": "0.1.1",
+  "description": "Switch coding agents without the cold start — cross-agent live workspace handoff capsule for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.",
   "author": {
     "name": "Zhiyuan Vision",
     "email": "contact@zhiyuanv.com",
@@ -20,6 +20,8 @@
     "handoff",
     "context-compaction",
     "cursor",
+    "claude-code",
+    "codex",
     "deepseek-harness",
     "vscode",
     "antigravity",

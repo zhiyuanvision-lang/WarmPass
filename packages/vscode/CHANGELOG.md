@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.1 (2026-12-07)
+
+- **Reads what each host actually writes today**: Cursor agent transcripts, long Claude Code sessions with large tool output, compressed Codex sessions (`rollout-*.jsonl.zst`), DeepSeek Harness v4 sessions and Antigravity command results are now parsed instead of falling back to a Git-only capsule. Adds a reader for the newer VS Code `.jsonl` chat sessions.
+- **Fewer false dead ends**: Headings, table rows, "no errors" statements, a `grep` that found nothing, an `ls` of a missing path, and commands that later succeeded are no longer listed as failed attempts. An error is attached to the command that produced it.
+- **A more useful capsule**: Uncommitted files are listed by relevance (files the session touched first, then most recently modified) with the total count; the goal keeps the whole first sentences of the last request; constraints come from what the user asked for.
+- **Stays under 1,500 tokens**: The handoff block is capped even with very long decisions or error output, and the MCP tool returns the block plus one line of numbers instead of the capsule twice.
+- **Multi-hop handoffs keep their constraints**: Decisions and dead ends inherited from an earlier agent survive a second pull of the same session, for 24 hours. A parallel session working on something else does not inherit them.
+- **Safer**: Secrets are redacted before text is shortened, text from logs cannot break the structure of the handoff block, and a missing repository path no longer makes WarmPass look at sessions from other projects.
+- **Your own session is not handed back to you**: `warmpass_pull` leaves out the host that called it when `excludeHost` is omitted; `warmpass pull --from <host>` picks a source host.
+- **Lighter in the editor**: The status bar check no longer runs Git or re-reads unchanged session files, and only points at sessions from the last 7 days.
+- **Parallel session picker & 2-step conversational handoff**: Lists recent parallel sessions across all 6 hosts with `#shortId`, summary title, and touched directories (`warmpass_peek` / `warmpass peek`), pulls a specific thread via `sessionId` or `query` with monorepo scope prioritization, and adds a live parallel-session dropdown plus 3-step Getting Started walkthrough in VS Code / Cursor. A session named by id is found even when it is not among the most recent ones, and an unknown id is reported with the sessions that can be picked.
+- **DeepSeek Harness right-sidebar review panel (`dsh-warmpass`)**: Adds a `WarmPass` toolbar action on DeepSeek Harness document previews that opens the embedded 3-second handoff review console right in `sidebarRight`, sharing a leased local review server per repository.
+- **English interface**: The review page, command titles, walkthroughs, and editor messages follow the interface language.
+
 ## 0.1.0 (2026-12-04)
 
 - Initial release of WarmPass across VS Code / Open VSX, Cursor, Claude Code, DeepSeek Harness (`dsh-warmpass`), Antigravity, and npm (`warmpass-mcp`).

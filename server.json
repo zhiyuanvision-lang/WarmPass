@@ -3,7 +3,7 @@
   "name": "io.github.zhiyuanvision-lang/warmpass",
   "title": "Cross-Agent Live Handoff · WarmPass",
   "description": "Switch coding agents without the cold start: rescue and distill live handoff capsules locally.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "websiteUrl": "https://zhiyuanv.com/software.html",
   "icons": [
     {
@@ -22,7 +22,7 @@
     {
       "registryType": "npm",
       "identifier": "warmpass-mcp",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "transport": {
         "type": "stdio"
       },
