@@ -2,9 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.zhiyuanvision-lang/warmpass",
   "title": "Cross-Agent Live Handoff · WarmPass",
-  "description": "Switch coding agents without the cold start: rescue and distill live handoff capsules locally.",
-  "version": "0.1.1",
-  "websiteUrl": "https://zhiyuanv.com/software.html",
+  "description": "Hand work to another coding agent in under 1,500 tokens instead of a cold start. Local only.",
+  "version": "0.1.2",
+  "websiteUrl": "https://zhiyuanv.com/warmpass.html",
   "icons": [
     {
       "src": "https://raw.githubusercontent.com/zhiyuanvision-lang/WarmPass/main/packages/vscode/images/icon.png",
@@ -22,7 +22,7 @@
     {
       "registryType": "npm",
       "identifier": "warmpass-mcp",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "transport": {
         "type": "stdio"
       },

@@ -8,8 +8,8 @@
     {
       "name": "warmpass",
       "source": "./packages/claude-plugin",
-      "description": "Switch coding agents without the cold start — cross-agent live workspace handoff capsule for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.",
-      "version": "0.1.1",
+      "description": "Switch coding agents without the cold start or a pasted transcript: WarmPass turns the last session's local log into a handoff capsule under 1,500 tokens — goal, decisions, dead ends, next step — for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code and Antigravity.",
+      "version": "0.1.2",
       "author": {
         "name": "Zhiyuan Vision",
         "email": "contact@zhiyuanv.com",
@@ -17,11 +17,14 @@
       },
       "license": "SEE LICENSE IN LICENSE.md",
       "category": "development",
-      "homepage": "https://zhiyuanv.com/software.html",
+      "homepage": "https://zhiyuanv.com/warmpass.html",
       "repository": "https://github.com/zhiyuanvision-lang/WarmPass",
       "keywords": [
         "handoff",
+        "agent-handoff",
+        "session-handoff",
         "context-compaction",
+        "context-engineering",
         "cursor",
         "claude-code",
         "codex",
@@ -29,12 +32,13 @@
         "vscode",
         "antigravity",
         "mcp",
-        "ml-research"
+        "ml-research",
+        "warmpass"
       ]
     }
   ],
   "metadata": {
-    "version": "0.1.1",
-    "description": "Switch coding agents without the cold start — cross-agent live workspace handoff capsule for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity."
+    "version": "0.1.2",
+    "description": "Switch coding agents without the cold start or a pasted transcript: WarmPass turns the last session's local log into a handoff capsule under 1,500 tokens — goal, decisions, dead ends, next step — for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code and Antigravity."
   }
 }

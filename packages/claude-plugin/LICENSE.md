@@ -1,5 +1,9 @@
-MIT License
+# WarmPass — Pure Declarative Skill Package License
 
-Copyright (c) 2026 Zhiyuan Vision
+Copyright (c) 2026 Beijing Zhiyuan Vision Technology Co., Ltd. (https://zhiyuanv.com)
+All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of the WarmPass plugin manifests, skills, and documentation files in this repository to use, copy, modify, merge, publish, and distribute them, subject to the WarmPass Terms of Service at https://zhiyuanv.com/software.html#privacy.
+1. **Scope**: This license governs the WarmPass pure-Markdown skill directory package (`packages/claude-plugin/`), consisting solely of declarative skill instructions (`skills/warmpass/SKILL.md`), manifest metadata (`.claude-plugin/plugin.json`), documentation, and icon assets.
+2. **Grant of Use**: You may install, copy, and use this skill package free of charge for personal or commercial software and ML engineering.
+3. **Privacy & Zero Off-Platform Data**: This skill package contains no executable scripts, hooks, or background services. It reads or stores no personal data, makes zero network requests, and sends zero telemetry or usage data to any external endpoint. Your source code, git diffs, and handoff capsules remain strictly local.
+4. **Disclaimer**: Provided "as is", without warranty of any kind, express or implied.

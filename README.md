@@ -1,7 +1,26 @@
-# WarmPass — Cross-Agent Live Workspace Handoff
+# Cross-Agent Live Handoff · WarmPass
 
-> **Switch coding agents without the cold start.**  
-> Rescue interrupted coding or ML research sessions from local read-only logs across **Cursor**, **Claude Code**, **Codex**, **DeepSeek Harness (`dsh`)**, **VS Code**, and **Google Antigravity** — distilled 100% locally with anchored iterative compaction into a `< 1,500 Tokens` handoff capsule with 3-second review and dead-end protection.
+> **Switch coding agents without the cold start, and without paying for the old conversation twice.**
+
+![WarmPass 3-Second Handoff Review Console](https://www.zhiyuanv.com/gifs/demo-warmpass-en.gif)
+
+## The problem it solves
+
+You are in the middle of a task and have to change agents: a `429` rate limit, a used-up quota, or a model that is simply better at the next step. The new agent knows nothing about the last hour of work. From there it goes one of two ways:
+
+- **It starts cold.** It reads the repository again, asks what you already answered, and tries the things the previous agent already found do not work.
+- **You paste the old conversation.** A session log is often hundreds of thousands of tokens' worth of text. It fills the context window, costs a first turn's worth of quota, and most of it is tool output the new agent does not need.
+
+WarmPass reads the previous agent's session log on your computer (read-only) and hands the new agent a capsule of what matters: the current goal, the decisions already made, the approaches that failed and why, the uncommitted files, and the next step.
+
+## What you save
+
+- **Tokens.** The capsule is capped at 1,500 tokens whatever the size of the session; on our own sessions it came to 475–619. The review page shows the estimate for each handoff, next to the size of the log it replaces.
+- **Repeated dead ends.** Failed commands and ruled-out approaches travel with the capsule, so the new agent does not spend turns rediscovering them.
+- **Your first ten minutes.** No re-explaining the task, no re-reading the repository.
+- **Nothing leaves your computer.** Logs are parsed and distilled locally; secrets are redacted before the capsule is formed. There is no server-side model call to pay for.
+
+Works across **Cursor**, **Claude Code**, **Codex**, **DeepSeek Harness (`dsh`)**, **VS Code**, and **Google Antigravity**, in any direction.
 
 ## Install
 
@@ -29,7 +48,16 @@ Or run the MCP server directly:
 
 ### VS Code / Cursor / Windsurf / Trae
 
-Install **WarmPass — Cross-Agent Live Handoff** (`inkmap.warmpass-vscode`) from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=inkmap.warmpass-vscode) or [Open VSX](https://open-vsx.org/extension/inkmap/warmpass-vscode).
+Install **Cross-Agent Live Handoff · WarmPass** (`inkmap.warmpass-vscode`) from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=inkmap.warmpass-vscode) or [Open VSX](https://open-vsx.org/extension/inkmap/warmpass-vscode).
+
+### ChatGPT & OpenAI Codex (Universal Agent Plugin & GitHub Marketplace)
+
+- **ChatGPT Web & Desktop (`chatgpt.com/plugins`)**: Download [`warmpass-chatgpt-plugin.zip`](https://github.com/zhiyuanvision-lang/WarmPass/releases/latest/download/warmpass-chatgpt-plugin.zip), open `https://chatgpt.com/plugins`, and click **Add → Upload plugin archive**.
+- **Codex CLI & Enterprise GitHub Marketplace**:
+
+```bash
+codex plugin marketplace add zhiyuanvision-lang/WarmPass
+```
 
 ### DeepSeek Harness (`dsh`)
 
@@ -57,7 +85,7 @@ Your agent replies with scannable numbered cards (no 36-char UUIDs needed):
 Continue session #1 (#899cb2c9): audit edge-case bugs and make it release-ready
 ```
 
-WarmPass pulls that exact `sessionId` with your new `focus`, distilling locked decisions, dead ends, and scoped dirty files into `< 1,500 Tokens` locally in ~120ms. (You can also switch parallel sessions visually from the **Session source** dropdown in the 3-second review panel.)
+WarmPass pulls that exact `sessionId` with your new `focus`, distilling locked decisions, dead ends, and scoped dirty files into a capsule under 1,500 tokens, locally. (You can also switch parallel sessions visually from the **Session source** dropdown in the 3-second review panel.)
 
 ## Highlights
 
@@ -66,10 +94,11 @@ WarmPass pulls that exact `sessionId` with your new `focus`, distilling locked d
 - **Goal-Directed Focus & Editable Drafts**: Pass an optional `--focus` objective and fine-tune `<next_action>` in the 3-second review panel with live token-savings telemetry.
 - **ML Negative-Metric Guard**: Automatically flags metric regressions and `NaN`/`Inf` divergence alongside failed commands so the next agent never repeats dead ends.
 - **100% Local & Private**: Code, diffs, and transcripts never leave your machine. Secret values are scrubbed automatically before forming the capsule.
-- **7-Day Free Trial**: Full functionality for 7 days, then one-time Pro purchase (¥39.9 / $19.9, no subscription).
+- **7-Day Free Trial**: Full functionality for 7 days, then one-time Pro purchase (¥59.9 / $29.9, no subscription).
 
 ## Links
 
-- Homepage: https://zhiyuanv.com/software.html
+- Homepage: https://zhiyuanv.com/warmpass.html
+- Pricing & All Products: https://zhiyuanv.com/software.html#warmpass
 - Issues & Support: https://github.com/zhiyuanvision-lang/WarmPass/issues
-- Privacy Policy: https://zhiyuanv.com/software.html#privacy
+- Privacy Policy: https://zhiyuanv.com/software.html#warmpass-privacy

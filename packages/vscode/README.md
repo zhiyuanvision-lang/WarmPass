@@ -1,6 +1,14 @@
-# WarmPass — Cross-Agent Live Handoff
+# Cross-Agent Live Handoff · WarmPass
 
-Switch coding agents without the cold start. WarmPass rescues interrupted coding or ML research sessions from local read-only logs across **Cursor**, **Claude Code**, **Codex**, **DeepSeek Harness (`dsh`)**, **VS Code**, and **Google Antigravity**, distilling them 100% locally into a `< 1,500 Tokens` handoff capsule with 3-second review and dead-end protection.
+**Switch coding agents without the cold start, and without paying for the old conversation twice.**
+
+![WarmPass 3-Second Handoff Review Console](https://www.zhiyuanv.com/gifs/demo-warmpass-en.gif)
+
+When a rate limit, a used-up quota or a better model for the next step makes you change agents mid-task, the new agent either starts cold (re-reads the repository, repeats what already failed) or gets a pasted transcript that is often hundreds of thousands of tokens' worth of text.
+
+WarmPass reads the previous agent's session log on your computer, read-only, and hands the new agent a capsule under 1,500 tokens: the current goal, decisions already made, approaches that failed and why, uncommitted files, and the next step. On our own sessions the capsule came to 475–619 tokens; the review panel shows the estimate for each handoff next to the size of the log it replaces.
+
+Works across **Cursor**, **Claude Code**, **Codex**, **DeepSeek Harness (`dsh`)**, **VS Code**, and **Google Antigravity**. Everything is parsed and distilled locally.
 
 ## Quick Tutorial: 2-Step Pick & Resume Across Parallel Chats
 
@@ -15,8 +23,10 @@ You can also switch parallel sessions visually from the **Session source** dropd
 
 - **WarmPass: Open the Handoff Review** (`warmpass.openReview`) — Open the local 3-second review console to switch parallel sessions, untick dead ends, edit `<next_action>`, and copy handoff capsules.
 - **WarmPass: Pull Another Agent's Session into This Chat** (`warmpass.pullAndInject`) — Pull the best-matching handoff capsule from another agent on the same repository.
+- **WarmPass: Rate 5 Stars ⭐** (`warmpass.rateExtension`) — Rate WarmPass on the Marketplace if it saved you cold-start time and tokens.
 
 ## Privacy & Pricing
 
 - 100% local log parsing and distillation; source code and transcripts never leave your machine.
-- 7-day full free trial, then one-time Pro purchase (¥39.9 / $19.9, no subscription).
+- 7-day full free trial, then one-time Pro purchase (¥59.9 / $29.9, no subscription).
+- Documentation: https://zhiyuanv.com/warmpass.html · Privacy Policy: https://zhiyuanv.com/software.html#warmpass-privacy

@@ -1,8 +1,8 @@
 {
   "name": "dsh-warmpass",
-  "version": "0.1.1",
-  "description": "Switch coding agents without the cold start — cross-agent live workspace handoff capsule for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.",
-  "homepage": "https://zhiyuanv.com/software.html",
+  "version": "0.1.2",
+  "description": "Switch coding agents without the cold start or a pasted transcript: WarmPass turns the last session's local log into a handoff capsule under 1,500 tokens — goal, decisions, dead ends, next step — for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code and Antigravity.",
+  "homepage": "https://zhiyuanv.com/warmpass.html",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zhiyuanvision-lang/WarmPass.git",
@@ -16,7 +16,10 @@
     "dsh-plugin",
     "dsh-bundle",
     "handoff",
+    "agent-handoff",
+    "session-handoff",
     "context-compaction",
+    "context-engineering",
     "cursor",
     "claude-code",
     "codex",
@@ -24,7 +27,8 @@
     "vscode",
     "antigravity",
     "mcp",
-    "ml-research"
+    "ml-research",
+    "warmpass"
   ],
   "type": "module",
   "engines": {

@@ -10914,10 +10914,10 @@ var import_node_path14 = require("node:path");
 // package.json
 var package_default = {
   name: "warmpass",
-  version: "0.1.1",
+  version: "0.1.2",
   private: true,
   type: "module",
-  description: "Cross-agent live workspace handoff capsule engine and MCP server for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.",
+  description: "Cross-agent handoff engine and MCP server: turns the last coding session's local log into a capsule under 1,500 tokens for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.",
   bin: {
     warmpass: "./dist/bin/warmpass.cjs"
   },
@@ -10933,6 +10933,8 @@ var package_default = {
     "package:release": "node scripts/package-release.mjs",
     release: "node scripts/release.mjs",
     "verify:release": "yunfan-release verify",
+    "package:directories": "yunfan-release package-directories",
+    "upload:directories": "yunfan-release upload-directories",
     "test:kit": "npm run check",
     serve: "node dist/bin/warmpass.cjs serve",
     bump: "yunfan-release bump"
@@ -10982,7 +10984,7 @@ var PRODUCT_CONFIG = {
   homeDir: ".warmpass",
   trialDays: 7
 };
-var PRICE = { zh: "\xA539.9", en: "$19.9", fen: 3990, cents: 1990 };
+var PRICE = { zh: "\xA559.9", en: "$29.9", fen: 5990, cents: 2990 };
 
 // src/product.ts
 var PRODUCT = {

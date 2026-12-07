@@ -1,6 +1,9 @@
 {
+  "displayName": "Cross-Agent Live Handoff · WarmPass",
+  "description": "Switch coding agents without the cold start or a pasted transcript: WarmPass turns the last session's local log into a handoff capsule under 1,500 tokens — goal, decisions, dead ends, next step — for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code and Antigravity.",
   "warmpass.openReview.title": "WarmPass: Open the Handoff Review",
   "warmpass.pullAndInject.title": "WarmPass: Pull Another Agent's Session into This Chat",
+  "warmpass.rateExtension.title": "WarmPass: Rate 5 Stars ⭐",
   "walkthrough.title": "Get Started with WarmPass Parallel-Session Handoff in 30s",
   "walkthrough.description": "Running multiple parallel AI chats in one repo? List, pick by number or #shortId, and resume in < 1,500 tokens — 100% locally.",
   "walkthrough.stepList.title": "1. List Parallel Chats in One Sentence",

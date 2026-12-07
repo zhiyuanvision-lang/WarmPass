@@ -1,6 +1,9 @@
 {
+  "displayName": "跨端工作现场热接力 · WarmPass",
+  "description": "换智能体不用从头再来，也不用为旧对话再付一遍 Token：只读读取 Cursor、Claude Code、Codex、DeepSeek Harness、VS Code、Antigravity 留在本机的会话日志，在本机整理成不超过 1,500 Token 的接力胶囊（目标、已定约束、试过不行的死胡同、下一步），3 秒审阅后一键热接力。",
   "warmpass.openReview.title": "WarmPass: 打开 3 秒防毒审阅面板",
   "warmpass.pullAndInject.title": "WarmPass: 提取外部现场并注入当前会话",
+  "warmpass.rateExtension.title": "WarmPass: 五星好评鼓励 ⭐",
   "walkthrough.title": "30 秒上手 WarmPass 多窗口跨智能体精准热接力",
   "walkthrough.description": "同一个项目同时开多个 Agent 对话也不串台：两步「先列后选」精确点名接力，100% 本机只读提取 < 1,500 Tokens 精炼胶囊。",
   "walkthrough.stepList.title": "1. 先列候选：一句话看清同项目所有并行会话",

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 (2026-12-07)
+
+- **New price**: WarmPass Pro is now ¥59.9 / $29.9, still a one-time purchase with no subscription. The 7-day full trial is unchanged, and a Pro licence bought earlier stays valid.
+- **Says what it is for**: The listing and README now start with the problem WarmPass solves (changing coding agents mid-task means a cold start or a pasted transcript) and what it saves (a capsule capped at 1,500 tokens instead of a session log worth hundreds of thousands).
+- **Omni-channel & localized store listings**: Adds localized English/Chinese VS Code Marketplace titles and descriptions, a `WarmPass: Rate 5 Stars ⭐` command, Cline `llms-install.md`, and official directory archives for ChatGPT & Codex, WorkBuddy, and Qoder.
+
 ## 0.1.1 (2026-12-07)
 
 - **Reads what each host actually writes today**: Cursor agent transcripts, long Claude Code sessions with large tool output, compressed Codex sessions (`rollout-*.jsonl.zst`), DeepSeek Harness v4 sessions and Antigravity command results are now parsed instead of falling back to a Git-only capsule. Adds a reader for the newer VS Code `.jsonl` chat sessions.
