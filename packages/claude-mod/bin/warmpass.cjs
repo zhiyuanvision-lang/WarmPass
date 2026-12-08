@@ -10914,7 +10914,7 @@ var import_node_path14 = require("node:path");
 // package.json
 var package_default = {
   name: "warmpass",
-  version: "0.1.2",
+  version: "0.1.3",
   private: true,
   type: "module",
   description: "Cross-agent handoff engine and MCP server: turns the last coding session's local log into a capsule under 1,500 tokens for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.",

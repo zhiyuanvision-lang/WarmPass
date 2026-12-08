@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3 (2026-12-08)
+
+- **Easier to find**: The listing is now titled "AI Context & Session Memory · WarmPass", and the description and keywords use the words people search for (context, memory, chat history) on every store and directory. Package names and install commands are unchanged.
+- **New icon and demos**: A new two-agent relay icon, and re-recorded English and Chinese demo GIFs that show one handoff step at a time.
+- **Listed on DeepSeek Harness Market**: The README puts the `dsh plugin add` command first, with Features and Example sections.
+
 ## 0.1.2 (2026-12-07)
 
 - **New price**: WarmPass Pro is now ¥59.9 / $29.9, still a one-time purchase with no subscription. The 7-day full trial is unchanged, and a Pro licence bought earlier stays valid.
