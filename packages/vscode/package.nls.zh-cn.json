@@ -1,6 +1,6 @@
 {
-  "displayName": "AI 上下文共享与跨工具续聊 · WarmPass",
-  "description": "换 AI 编程工具不用从头讲，立省 99% 旧对话 Token：遇 429 限流、额度耗尽或切换模型时，本机只读提取 Cursor、Claude Code、Codex、VS Code、DeepSeek Harness、Antigravity 的实时会话记忆，秒级压缩为不超过 1,500 Token 的接力胶囊（目标、已定架构约束、已排雷死胡同、未提交文件与下一步），零云端上传，零冷启动无缝续写。",
+  "displayName": "AI 上下文与对话记忆同步 · WarmPass",
+  "description": "AI 上下文与对话记忆同步工具：告别换工具从头讲或贴十万 Token 旧对话，将 Cursor、Claude Code、Codex、VS Code 会话压成 <1500 Token 摘要秒级续聊，100% 本机只读。",
   "warmpass.openReview.title": "WarmPass: 打开 3 秒防毒审阅面板",
   "warmpass.pullAndInject.title": "WarmPass: 提取外部现场并注入当前会话",
   "warmpass.rateExtension.title": "WarmPass: 五星好评鼓励 ⭐",

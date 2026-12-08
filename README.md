@@ -1,10 +1,10 @@
-# AI Context & Session Sync · WarmPass
+# AI Context & Session Memory · WarmPass
 
-> **Switch AI coding tools mid-task without starting over — save 99% of transcript tokens.**
+> **AI context & session memory built for coding agents: skip cold starts and 100k-token chat pastes by distilling local logs into `<1,500-token` capsules so your next agent resumes instantly — 100% locally.**
 
 [![zhiyuanvision-lang/WarmPass MCP server](https://glama.ai/mcp/servers/zhiyuanvision-lang/WarmPass/badges/score.svg)](https://glama.ai/mcp/servers/zhiyuanvision-lang/WarmPass)
 
-![AI Context & Session Sync · WarmPass — Switch from Antigravity to Claude Code in 2 Steps](https://www.zhiyuanv.com/gifs/demo-warmpass-en.gif)
+![AI Context & Session Memory · WarmPass — Switch from Antigravity to Claude Code in 2 Steps](https://www.zhiyuanv.com/gifs/demo-warmpass-en.gif)
 
 ## The problem it solves
 
@@ -58,7 +58,7 @@ Or run the MCP server directly:
 
 ### VS Code / Cursor / Windsurf / TRAE
 
-Install **AI Context & Session Sync · WarmPass** (`inkmap.warmpass-vscode`) from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=inkmap.warmpass-vscode) or [Open VSX](https://open-vsx.org/extension/inkmap/warmpass-vscode) (in **TRAE**, you can also install `warmpass-<version>.vsix` from [GitHub Releases](https://github.com/zhiyuanvision-lang/WarmPass/releases/latest) via **Extensions → Install from VSIX** or add the MCP config above in TRAE MCP Settings).
+Install **AI Context & Session Memory · WarmPass** (`inkmap.warmpass-vscode`) from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=inkmap.warmpass-vscode) or [Open VSX](https://open-vsx.org/extension/inkmap/warmpass-vscode) (in **TRAE**, you can also install `warmpass-<version>.vsix` from [GitHub Releases](https://github.com/zhiyuanvision-lang/WarmPass/releases/latest) via **Extensions → Install from VSIX** or add the MCP config above in TRAE MCP Settings).
 
 ### ChatGPT & OpenAI Codex (Universal Agent Plugin & GitHub Marketplace)
 

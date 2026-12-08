@@ -1,113 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
   <defs>
-    <!-- Full-bleed midnight-slate to warm-ember studio canvas -->
-    <linearGradient id="wp-bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0B1120"/>
-      <stop offset="50%" stop-color="#131726"/>
-      <stop offset="100%" stop-color="#29150E"/>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F97316"/>
+      <stop offset="55%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#C2410C"/>
     </linearGradient>
-
-    <radialGradient id="wp-warm-aura" cx="350" cy="256" r="260" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#F97316" stop-opacity="0.44"/>
-      <stop offset="55%" stop-color="#EA580C" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#0B1120" stop-opacity="0"/>
-    </radialGradient>
-
-    <radialGradient id="wp-cool-aura" cx="140" cy="256" r="210" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.26"/>
-      <stop offset="100%" stop-color="#0B1120" stop-opacity="0"/>
-    </radialGradient>
-
-    <!-- Left Source Agent Card (Cool Sapphire Glass) -->
-    <linearGradient id="wp-left-card" x1="36" y1="120" x2="220" y2="392" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1E293B"/>
-      <stop offset="100%" stop-color="#0F172A"/>
-    </linearGradient>
-    <linearGradient id="wp-left-stroke" x1="36" y1="120" x2="220" y2="392" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#2563EB" stop-opacity="0.5"/>
-    </linearGradient>
-
-    <!-- Right Target Agent Card (Hot Lit Amber-Coral) -->
-    <linearGradient id="wp-right-card" x1="292" y1="120" x2="476" y2="392" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FB923C"/>
-      <stop offset="48%" stop-color="#EA580C"/>
-      <stop offset="100%" stop-color="#B9380B"/>
-    </linearGradient>
-    <linearGradient id="wp-right-stroke" x1="292" y1="120" x2="476" y2="392" gradientUnits="userSpaceOnUse">
+    <linearGradient id="capsule" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFBEB"/>
-      <stop offset="100%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
     </linearGradient>
-
-    <!-- Center Handoff Capsule Fill & Rim (Blue -> Gold -> Warm White) -->
-    <linearGradient id="wp-pass-rim" x1="176" y1="256" x2="336" y2="256" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="42%" stop-color="#FBBF24"/>
-      <stop offset="100%" stop-color="#FFFBEB"/>
-    </linearGradient>
-    <linearGradient id="wp-pass-shaft" x1="204" y1="256" x2="306" y2="256" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="48%" stop-color="#FBBF24"/>
-      <stop offset="100%" stop-color="#FFFFFF"/>
-    </linearGradient>
-
-    <filter id="wp-card-shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="14" stdDeviation="15" flood-color="#020617" flood-opacity="0.58"/>
-    </filter>
-    <filter id="wp-bridge-glow" x="-35%" y="-35%" width="170%" height="170%">
-      <feDropShadow dx="0" dy="6" stdDeviation="14" flood-color="#F97316" flood-opacity="0.62"/>
-    </filter>
   </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
+  <rect x="9.5" y="9.5" width="237" height="237" rx="54.5" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3"/>
 
-  <!-- Full-bleed Studio Backdrop -->
-  <rect width="512" height="512" fill="url(#wp-bg)"/>
-  <rect width="512" height="512" fill="url(#wp-cool-aura)"/>
-  <rect width="512" height="512" fill="url(#wp-warm-aura)"/>
+  <!-- Two overlapping relay arcs (handoff motion) -->
+  <path d="M62 162 C62 104, 118 76, 174 88" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M194 94 C194 152, 138 180, 82 168" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="14" stroke-linecap="round"/>
 
-  <!-- Subtle Precision Grid -->
-  <g stroke="rgba(255,255,255,0.035)" stroke-width="1.5">
-    <line x1="0" y1="128" x2="512" y2="128"/>
-    <line x1="0" y1="256" x2="512" y2="256"/>
-    <line x1="0" y1="384" x2="512" y2="384"/>
-    <line x1="128" y1="0" x2="128" y2="512"/>
-    <line x1="256" y1="0" x2="256" y2="512"/>
-    <line x1="384" y1="0" x2="384" y2="512"/>
-  </g>
-
-  <!-- LEFT AGENT WINDOW (Agent A — Cool Sapphire) -->
-  <g filter="url(#wp-card-shadow)">
-    <rect x="38" y="122" width="182" height="268" rx="36" fill="url(#wp-left-card)" stroke="url(#wp-left-stroke)" stroke-width="4.5"/>
-    <!-- Window header dots -->
-    <circle cx="74" cy="158" r="6.5" fill="#38BDF8"/>
-    <circle cx="96" cy="158" r="6.5" fill="#475569"/>
-    <!-- Unobstructed `>_` terminal prompt -->
-    <path d="M72 204 L98 225 L72 246" fill="none" stroke="#60A5FA" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="110" y="239" width="42" height="13" rx="6.5" fill="#38BDF8" opacity="0.85"/>
-    <!-- Session memory lines -->
-    <rect x="70" y="314" width="92" height="12" rx="6" fill="#64748B" opacity="0.68"/>
-    <rect x="70" y="340" width="62" height="12" rx="6" fill="#475569" opacity="0.55"/>
-  </g>
-
-  <!-- RIGHT AGENT WINDOW (Agent B — Active Lit Warm Amber-Orange) -->
-  <g filter="url(#wp-card-shadow)">
-    <rect x="292" y="122" width="182" height="268" rx="36" fill="url(#wp-right-card)" stroke="url(#wp-right-stroke)" stroke-width="4.5"/>
-    <!-- Window header dots -->
-    <circle cx="328" cy="158" r="6.5" fill="#FFFFFF"/>
-    <circle cx="350" cy="158" r="6.5" fill="#FED7AA" opacity="0.85"/>
-    <!-- Unobstructed active `>_` terminal prompt (shifted cleanly right of center capsule) -->
-    <path d="M352 204 L378 225 L352 246" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="390" y="239" width="46" height="14" rx="7" fill="#FEF3C7"/>
-    <!-- Resumed active code lines -->
-    <rect x="334" y="314" width="104" height="12" rx="6" fill="#FFFFFF" opacity="0.95"/>
-    <rect x="334" y="340" width="72" height="12" rx="6" fill="#FDE68A" opacity="0.88"/>
-  </g>
-
-  <!-- CENTER HERO: Luminous WarmPass Context Relay Capsule Bridging Left -> Right -->
-  <g filter="url(#wp-bridge-glow)">
-    <rect x="174" y="220" width="164" height="72" rx="36" fill="#0B1120" stroke="url(#wp-pass-rim)" stroke-width="6.5"/>
-    <!-- Glowing context origin node + continuous gradient energy beam + crisp white arrowhead -->
-    <circle cx="206" cy="256" r="8.5" fill="#38BDF8"/>
-    <rect x="206" y="249.5" width="92" height="13" rx="6.5" fill="url(#wp-pass-shaft)"/>
-    <path d="M280 235 L305 256 L280 277" fill="none" stroke="#FFFFFF" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Central warm handoff capsule -->
+  <g transform="rotate(-30 128 128)">
+    <rect x="74" y="102" width="108" height="52" rx="26" fill="url(#capsule)"/>
+    <line x1="128" y1="102" x2="128" y2="154" stroke="#EA580C" stroke-width="6"/>
+    <circle cx="101" cy="128" r="10" fill="#EA580C"/>
+    <path d="M144 118 L158 128 L144 138" fill="none" stroke="#EA580C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>

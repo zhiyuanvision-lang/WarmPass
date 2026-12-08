@@ -11208,7 +11208,7 @@ function renderDshSkillMarkdown(nodeCommand, installedProgram) {
     "description: Rescue and inject live cross-agent coding or ML research handoff capsules (< 1,500 tokens) across Cursor, Claude Code, Codex, DeepSeek Harness (dsh), VS Code, and Antigravity. Use when the user asks to continue interrupted work from another IDE/agent, recover after a 429 rate limit, or pull a WarmPass handoff capsule.",
     "---",
     "",
-    "# AI Context & Session Sync \xB7 WarmPass Skill (DeepSeek Harness)",
+    "# AI Context & Session Memory \xB7 WarmPass Skill (DeepSeek Harness)",
     "",
     "1. **Preview & List Parallel Sessions (`peek`)**:",
     `   - Run \`${cli} peek --repo "<current workspace root>" --exclude-host deepseek-harness --json\` to inspect recent sessions and \`candidates[]\` across coding agents (read-only, zero-token).`,

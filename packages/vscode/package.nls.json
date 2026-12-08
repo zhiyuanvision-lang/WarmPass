@@ -1,6 +1,6 @@
 {
-  "displayName": "AI Context & Session Sync · WarmPass",
-  "description": "Switch AI coding tools mid-task without starting over — save 99% of transcript tokens. Hit a 429 rate limit? WarmPass distills your local Cursor, Claude Code, Codex, VS Code, DeepSeek Harness & Antigravity session log read-only into a <1,500-token memory capsule (goal, constraints, dead ends, next step).",
+  "displayName": "AI Context & Session Memory · WarmPass",
+  "description": "AI context & session memory across Cursor, Claude Code, Codex & VS Code: skip cold starts and 100k-token chat pastes by distilling local logs into <1,500-token capsules so your next agent resumes instantly, 100% locally.",
   "warmpass.openReview.title": "WarmPass: Open the Handoff Review",
   "warmpass.pullAndInject.title": "WarmPass: Pull Another Agent's Session into This Chat",
   "warmpass.rateExtension.title": "WarmPass: Rate 5 Stars ⭐",

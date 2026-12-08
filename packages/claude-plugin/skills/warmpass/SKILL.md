@@ -3,7 +3,7 @@ name: warmpass
 description: Structure and apply compact cross-agent live workspace handoff capsules (< 1,500 tokens) preserving locked architectural decisions, negative-knowledge dead ends, scoped dirty files, and next actions when switching coding agents or recovering from rate limits.
 ---
 
-# AI Context & Session Sync · WarmPass
+# AI Context & Session Memory · WarmPass
 
 WarmPass eliminates cold starts and 100k-token pasted transcripts when switching coding agents mid-task. Instead of re-exploring the repository from scratch or repeating failed approaches, structure or consume a compact `<warmpass_handoff>` capsule capped at 1,500 tokens.
 

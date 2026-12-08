@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.zhiyuanvision-lang/warmpass",
-  "title": "AI Context & Session Sync · WarmPass",
-  "description": "Sync & resume AI coding sessions across Cursor, Claude Code & Codex in <1,500 tokens. 100% local.",
+  "title": "AI Context & Session Memory · WarmPass",
+  "description": "AI context & session memory sync across Cursor, Claude Code & Codex in <1,500 tokens. 100% local.",
   "version": "0.1.2",
   "websiteUrl": "https://zhiyuanv.com/warmpass.html",
   "icons": [

@@ -1,4 +1,4 @@
-# AI Context & Session Sync · WarmPass
+# AI Context & Session Memory · WarmPass
 
 Full local plugin package for Claude Code (including bundled `bin/warmpass.cjs` and `.mcp.json`).
 

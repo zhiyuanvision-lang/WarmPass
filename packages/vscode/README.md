@@ -1,8 +1,8 @@
-# AI Context & Session Sync · WarmPass
+# AI Context & Session Memory · WarmPass
 
-**Switch AI coding tools mid-task without starting over — save 99% of transcript tokens.**
+**AI context & session memory across Cursor, Claude Code, Codex & VS Code: skip cold starts and 100k-token chat pastes by distilling local logs into <1,500-token capsules so your next agent resumes instantly, 100% locally.**
 
-![AI Context & Session Sync · WarmPass — Antigravity to Claude Code 2-Step Pick & Resume](https://www.zhiyuanv.com/gifs/demo-warmpass-en.gif)
+![AI Context & Session Memory · WarmPass — Antigravity to Claude Code 2-Step Pick & Resume](https://www.zhiyuanv.com/gifs/demo-warmpass-en.gif)
 
 When a rate limit, a used-up quota or a better model for the next step makes you change agents mid-task, the new agent either starts cold (re-reads the repository, repeats what already failed) or gets a pasted transcript that is often hundreds of thousands of tokens' worth of text.
 
