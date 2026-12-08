@@ -1,4 +1,4 @@
-# Cross-Agent Live Handoff · WarmPass
+# AI Context & Session Sync · WarmPass
 
 Full local plugin package for Claude Code (including bundled `bin/warmpass.cjs` and `.mcp.json`).
 

@@ -1,4 +1,4 @@
-# Cross-Agent Live Handoff · WarmPass — One-Click MCP Installation Guide (`llms-install.md`)
+# AI Context & Session Sync · WarmPass — One-Click MCP Installation Guide (`llms-install.md`)
 
 WarmPass (`warmpass-mcp`) is a 100% local Node.js (>= 22) MCP server and cross-agent live workspace handoff engine. When you switch coding agents mid-task across Cursor, Claude Code, Codex, DeepSeek Harness (`dsh`), VS Code, or Google Antigravity, WarmPass reads the previous agent's local session log (read-only) and distills a high-signal handoff capsule capped at 1,500 tokens — current goal, locked decisions, ruled-out dead ends, scoped dirty files, and next step — with automatic secret scrubbing and zero server-side LLM calls. **No API key, cloud account, cloning, or local build is required.**
 
