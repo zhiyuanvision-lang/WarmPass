@@ -63,9 +63,13 @@ codex plugin marketplace add zhiyuanvision-lang/WarmPass
 
 ### DeepSeek Harness (`dsh`)
 
-Add the Zhiyuan Vision official plugin index (`https://zhiyuanv.com/dsh-index.json`) or install `dsh-warmpass` from npm.
+```bash
+dsh plugin --profile web add dsh-warmpass
+```
 
-## Quick Tutorial: Pick & Resume Across Parallel Chats in 2 Steps
+Or add the Zhiyuan Vision official plugin index (`https://zhiyuanv.com/dsh-index.json`) in DeepSeek Harness settings.
+
+## Example: Pick & Resume Across Parallel Chats in 2 Steps
 
 Running multiple AI conversations in the same repository (e.g., building Feature A in one window while debugging Module B in another)? Use the **2-step Pick-and-Resume** flow in your new agent chat so sessions never mix up:
 
@@ -89,7 +93,7 @@ Continue session #1 (#899cb2c9): audit edge-case bugs and make it release-ready
 
 WarmPass pulls that exact `sessionId` with your new `focus`, distilling locked decisions, dead ends, and scoped dirty files into a capsule under 1,500 tokens, locally. (You can also switch parallel sessions visually from the **Session source** dropdown in the 3-second review panel.)
 
-## Highlights
+## Features
 
 - **Pull-Based 6-Host Rescue**: Reads local session logs read-only across Cursor, Claude Code, Codex, `dsh`, VS Code, and Antigravity — even after a `429` rate limit or freeze.
 - **Anchored Multi-Hop Compaction**: Preserves locked architectural constraints, prior dead ends, and ML baselines across consecutive agent switches (`Claude Code → Cursor → dsh`).
