@@ -26,6 +26,14 @@ Works across **Cursor**, **Claude Code**, **Codex**, **DeepSeek Harness (`dsh`)*
 
 ## Install
 
+### DeepSeek Harness (`dsh`)
+
+```bash
+dsh plugin --profile web add dsh-warmpass
+```
+
+Or add the Zhiyuan Vision official plugin index (`https://zhiyuanv.com/dsh-index.json`) in DeepSeek Harness settings.
+
 ### Claude Code / Codex / Cursor / Antigravity (CLI + MCP)
 
 ```bash
@@ -60,14 +68,6 @@ Install **Cross-Agent Live Handoff · WarmPass** (`inkmap.warmpass-vscode`) from
 ```bash
 codex plugin marketplace add zhiyuanvision-lang/WarmPass
 ```
-
-### DeepSeek Harness (`dsh`)
-
-```bash
-dsh plugin --profile web add dsh-warmpass
-```
-
-Or add the Zhiyuan Vision official plugin index (`https://zhiyuanv.com/dsh-index.json`) in DeepSeek Harness settings.
 
 ## Example: Pick & Resume Across Parallel Chats in 2 Steps
 
