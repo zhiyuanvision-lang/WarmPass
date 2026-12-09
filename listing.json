@@ -6,6 +6,20 @@
   "displayNameMiniZh": "AI记忆同步·WarmPass",
   "description": "AI context & session memory across Cursor, Claude Code, Codex & VS Code: skip cold starts and 100k-token chat pastes by distilling local logs into <1,500-token capsules so your next agent resumes instantly, 100% locally.",
   "descriptionZh": "AI 上下文与对话记忆同步工具：告别换工具从头讲或贴十万 Token 旧对话，将 Cursor、Claude Code、Codex、VS Code 会话压成 <1500 Token 摘要秒级续聊，100% 本机只读。",
+  "capabilities": [
+    "Switch coding agents between Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity and pick up right where the last one stopped",
+    "Keep capsules under 1,500 tokens regardless of session length instead of pasting 100k-token transcripts into a new agent",
+    "Preserve failed commands and ruled-out approaches so the next agent never repeats dead ends",
+    "Review and untick capsule items before handoff with automatic secret and API key redaction",
+    "Read session logs read-only and store handoff capsules strictly on your computer (~/.warmpass/)"
+  ],
+  "capabilitiesZh": [
+    "在 Cursor、Claude Code、Codex、DeepSeek Harness、VS Code 与 Antigravity 之间换智能体时，无缝接续上一个工作现场",
+    "极致省 Token：无论原会话多长，接力胶囊上限 1,500 Token，告别把十万字旧对话整段贴给新智能体",
+    "不重复踩坑：失败的命令和已证伪的做法随胶囊一并移交，新智能体不用再重试一遍",
+    "移交前由你逐条勾选审阅、取消不要的内容，并自动脱敏常见 API 密钥与敏感凭据",
+    "各端会话日志本机只读解析，接力胶囊仅保存在本机（~/.warmpass/），绝不上传至我方服务器"
+  ],
   "keywords": [
     "context",
     "memory",

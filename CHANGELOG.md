@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4 (2026-12-09)
+
+- Antigravity sessions show their host titles, with an Antigravity sidecar and a `/warmpass-resume` command.
+- Store listings now share one source (`listing.json`): the title "AI Context & Session Memory · WarmPass", core capabilities, and the same search keywords on every host.
+- Entry points are easier to find in DeepSeek Harness, Antigravity and Cursor.
+
 ## 0.1.3 (2026-12-08)
 
 - **Easier to find**: The listing is now titled "AI Context & Session Memory · WarmPass", and the description and keywords use the words people search for (context, memory, chat history) on every store and directory. Package names and install commands are unchanged.

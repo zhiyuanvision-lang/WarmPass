@@ -8,4 +8,6 @@ AI context & session memory across Cursor, Claude Code, Codex, VS Code, Antigrav
 - Software Engineering & ML Research dual modes
 - 7-day free trial, then one-time Pro purchase (¥59.9 / $29.9)
 
+Open a new tab in the right sidebar and pick the **WarmPass** card on its guide page to review and resume work from other agents — or, while previewing a file, click **`WarmPass`** in the preview toolbar.
+
 Homepage: https://zhiyuanv.com/warmpass.html

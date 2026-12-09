@@ -7822,7 +7822,7 @@ var cursor = {
     const check2 = new PackageCheck(dir);
     const manifest = check2.manifest(plugin5);
     if (manifest)
-      check2.paths(manifest, ["logo", "skills", "rules", "mcpServers"], plugin5.file);
+      check2.paths(manifest, ["logo", "skills", "rules", "commands", "mcpServers"], plugin5.file);
     return check2.problems;
   }
 };
@@ -8768,11 +8768,19 @@ function applyPromoEvent(state, id, event, form, now, app) {
 
 // ../../packages/kit-core/dist/products.generated.js
 var GENERATED_PRODUCTS = [
+  { id: "archlens", name: "ArchLens", homeDir: ".archlens" },
   { id: "bothpage", name: "BothPage", homeDir: ".bothpage" },
   { id: "claimdiff", name: "ClaimDiff", homeDir: ".claimdiff" },
+  { id: "domcraft", name: "DomCraft", homeDir: ".domcraft" },
+  { id: "glotgrid", name: "GlotGrid", homeDir: ".glotgrid" },
   { id: "inkmap", name: "Inkmap", homeDir: ".inkmap" },
   { id: "keepfix", name: "KeepFix", homeDir: ".keepfix" },
+  { id: "pactpulse", name: "PactPulse", homeDir: ".pactpulse" },
   { id: "planvas", name: "Planvas", homeDir: ".planvas" },
+  { id: "proofstage", name: "ProofStage", homeDir: ".proofstage" },
+  { id: "schemadock", name: "SchemaDock", homeDir: ".schemadock" },
+  { id: "sheetforge", name: "SheetForge", homeDir: ".sheetforge" },
+  { id: "shipshield", name: "ShipShield", homeDir: ".shipshield" },
   { id: "warmpass", name: "WarmPass", homeDir: ".warmpass" },
   { id: "wiredag", name: "WireDag", homeDir: ".wiredag" }
 ];
@@ -10123,7 +10131,16 @@ async function orderPro(ctx, localeHint) {
 
 // ../../packages/kit-node/dist/license/telemetry.js
 var import_node_os3 = require("node:os");
-var PASSIVE_TELEMETRY_EVENTS = /* @__PURE__ */ new Set(["plugin_activate", "plugin_install", "onboarding_view", "expired_nudge_view", "expired_nudge_shown"]);
+var PASSIVE_TELEMETRY_EVENTS = /* @__PURE__ */ new Set([
+  "plugin_activate",
+  "plugin_install",
+  "onboarding_view",
+  "expired_nudge_view",
+  "expired_nudge_shown",
+  "md_seen",
+  "onboarding_dismiss",
+  "skill_load"
+]);
 function inferNodeHost(kit) {
   const forced = process.env[env(kit, "HOST")];
   if (forced)
@@ -10914,7 +10931,7 @@ var import_node_path14 = require("node:path");
 // package.json
 var package_default = {
   name: "warmpass",
-  version: "0.1.3",
+  version: "0.1.4",
   private: true,
   type: "module",
   description: "Cross-agent handoff engine and MCP server: turns the last coding session's local log into a capsule under 1,500 tokens for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.",
@@ -41001,6 +41018,11 @@ var import_node_fs25 = __toESM(require("node:fs"), 1);
 var import_node_path27 = __toESM(require("node:path"), 1);
 
 // src/core/adapters/antigravity.ts
+var import_node_fs17 = __toESM(require("node:fs"), 1);
+var import_node_path20 = __toESM(require("node:path"), 1);
+var import_node_url3 = require("node:url");
+
+// src/core/adapters/cursor.ts
 var import_node_fs16 = __toESM(require("node:fs"), 1);
 var import_node_path19 = __toESM(require("node:path"), 1);
 
@@ -42119,6 +42141,353 @@ function finalizeTurnSlice(partial2, maxTurns = 8) {
   };
 }
 
+// src/core/adapters/cursor.ts
+function listJsonlFilesRecursive(dir, maxDepth = 2) {
+  const out = [];
+  if (maxDepth < 0) return out;
+  let entries;
+  try {
+    entries = import_node_fs16.default.readdirSync(dir, { withFileTypes: true });
+  } catch {
+    return out;
+  }
+  for (const ent of entries) {
+    const full = import_node_path19.default.join(dir, ent.name);
+    if (ent.isFile() && (ent.name.endsWith(".jsonl") || ent.name.endsWith(".json"))) {
+      out.push(full);
+    } else if (ent.isDirectory() && maxDepth > 0) {
+      out.push(...listJsonlFilesRecursive(full, maxDepth - 1));
+    }
+  }
+  return out;
+}
+function isMainTranscript(filePath, transcriptsDir) {
+  const parent = import_node_path19.default.dirname(filePath);
+  if (parent === transcriptsDir) return true;
+  return import_node_path19.default.dirname(parent) === transcriptsDir && import_node_path19.default.basename(filePath, import_node_path19.default.extname(filePath)) === import_node_path19.default.basename(parent);
+}
+function findCursorTranscriptCandidates(repoRoot, cursorHome, limit = 6) {
+  const projectsDir = import_node_path19.default.join(cursorHome, "projects");
+  let projectEntries;
+  try {
+    projectEntries = import_node_fs16.default.readdirSync(projectsDir, { withFileTypes: true });
+  } catch {
+    return [];
+  }
+  const encodedWithDash = encodeCursorProjectDirName(repoRoot);
+  const encodedNoDash = encodedWithDash.replace(/^-+/, "");
+  const candidates = /* @__PURE__ */ new Set([
+    encodedWithDash.toLowerCase(),
+    encodedNoDash.toLowerCase()
+  ]);
+  const found = [];
+  for (const ent of projectEntries) {
+    if (!ent.isDirectory()) continue;
+    const lower = ent.name.toLowerCase();
+    if (!candidates.has(lower)) continue;
+    const transcriptsDir = import_node_path19.default.join(projectsDir, ent.name, "agent-transcripts");
+    const files = listJsonlFilesRecursive(transcriptsDir, 2).filter((f) => isMainTranscript(f, transcriptsDir));
+    for (const f of files) {
+      try {
+        const st = import_node_fs16.default.statSync(f);
+        found.push({
+          filePath: f,
+          mtimeMs: st.mtimeMs,
+          sessionId: import_node_path19.default.basename(f, import_node_path19.default.extname(f))
+        });
+      } catch {
+      }
+    }
+  }
+  found.sort((a, b) => b.mtimeMs - a.mtimeMs);
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const item of found) {
+    if (seen.has(item.sessionId)) continue;
+    seen.add(item.sessionId);
+    out.push({
+      host: "cursor",
+      sessionId: item.sessionId,
+      repoRoot,
+      updatedAtMs: item.mtimeMs,
+      sourcePath: item.filePath
+    });
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+function loadDatabaseSync() {
+  try {
+    const getBuiltin = process.getBuiltinModule;
+    if (typeof getBuiltin !== "function") return null;
+    const mod = getBuiltin.call(process, "node:sqlite");
+    return typeof mod?.DatabaseSync === "function" ? mod.DatabaseSync : null;
+  } catch {
+    return null;
+  }
+}
+function queryVscdbReadOnly(dbPath, repoRoot, limit = 6) {
+  try {
+    if (!import_node_fs16.default.existsSync(dbPath)) return [];
+    const DatabaseSync = loadDatabaseSync();
+    if (!DatabaseSync) return [];
+    const dbStat = import_node_fs16.default.statSync(dbPath);
+    const db = new DatabaseSync(dbPath, { open: true, readOnly: true });
+    try {
+      const tables = db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('cursorDiskKV', 'ItemTable')").all();
+      const matches = [];
+      const rootNorm = repoRoot ? normalizePathKey(repoRoot) : null;
+      for (const { name: tableName } of tables) {
+        const rows = db.prepare(
+          // 最近写入的在前：全局库里可能有几千条，不排序的话取到的 50 条和"最近"无关
+          `SELECT key, value FROM ${tableName} WHERE key LIKE 'composerData:%' OR key = 'composer.composerData' ORDER BY rowid DESC LIMIT 50`
+        ).all();
+        for (const row of rows) {
+          const textVal = typeof row.value === "string" ? row.value : Buffer.from(row.value).toString("utf8");
+          if (!textVal) continue;
+          if (rootNorm && !textVal.replace(/\\/g, "/").toLowerCase().includes(rootNorm.toLowerCase())) {
+            continue;
+          }
+          try {
+            const parsed = JSON.parse(textVal);
+            const tsRaw = typeof parsed.lastUpdatedAt === "number" && parsed.lastUpdatedAt || typeof parsed.updatedAt === "number" && parsed.updatedAt || typeof parsed.createdAt === "number" && parsed.createdAt || dbStat.mtimeMs;
+            const sessionId = typeof parsed.composerId === "string" && parsed.composerId || row.key.replace(/^composerData:/, "") || "cursor-composer";
+            const titleHint = typeof parsed.name === "string" && parsed.name.trim() || typeof parsed.title === "string" && parsed.title.trim() || void 0;
+            matches.push({
+              sessionId,
+              updatedAtMs: tsRaw,
+              dbPath,
+              ...titleHint ? { titleHint } : {},
+              payload: parsed
+            });
+          } catch {
+          }
+        }
+      }
+      matches.sort((a, b) => b.updatedAtMs - a.updatedAtMs);
+      return matches.slice(0, limit);
+    } finally {
+      db.close();
+    }
+  } catch {
+    return [];
+  }
+}
+function findCursorSqliteCandidates(repoRoot, machine, limit = 6) {
+  const userDir = getCursorUserDir(machine);
+  const wsStorageDir = import_node_path19.default.join(userDir, "workspaceStorage");
+  const matches = [];
+  try {
+    const entries = import_node_fs16.default.readdirSync(wsStorageDir, { withFileTypes: true });
+    for (const ent of entries) {
+      if (!ent.isDirectory()) continue;
+      const wsJsonPath = import_node_path19.default.join(wsStorageDir, ent.name, "workspace.json");
+      try {
+        const wsJson = JSON.parse(import_node_fs16.default.readFileSync(wsJsonPath, "utf8"));
+        const folderUri = wsJson.folder || wsJson.workspace;
+        if (!folderUri || !pathsMatchRepo(folderUri, repoRoot)) continue;
+        const dbPath = import_node_path19.default.join(wsStorageDir, ent.name, "state.vscdb");
+        matches.push(...queryVscdbReadOnly(dbPath, null, limit));
+      } catch {
+      }
+    }
+  } catch {
+  }
+  if (matches.length === 0) {
+    const globalDbPath = import_node_path19.default.join(userDir, "globalStorage", "state.vscdb");
+    matches.push(...queryVscdbReadOnly(globalDbPath, repoRoot, limit));
+  }
+  matches.sort((a, b) => b.updatedAtMs - a.updatedAtMs);
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const m of matches) {
+    if (seen.has(m.sessionId)) continue;
+    seen.add(m.sessionId);
+    out.push({
+      host: "cursor",
+      sessionId: m.sessionId,
+      repoRoot,
+      updatedAtMs: m.updatedAtMs,
+      sourcePath: m.dbPath,
+      ...m.titleHint ? { titleHint: m.titleHint } : {},
+      inlinePayload: m.payload
+    });
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+function newCursorState(repoRoot) {
+  return {
+    repoRoot,
+    userPrompts: [],
+    conclusions: new ConclusionCollector(),
+    touchedFiles: /* @__PURE__ */ new Set(),
+    outcomes: new CommandOutcomes(),
+    metricLines: []
+  };
+}
+var FILE_ARG_KEYS = ["path", "file_path", "target_file", "filePath", "target_notebook", "relativeWorkspacePath"];
+function recordToolArgs(args, state) {
+  if (typeof args !== "object" || args === null) return;
+  const obj = args;
+  for (const k of FILE_ARG_KEYS) {
+    maybeRecordRepoFile(obj[k], state.repoRoot, state.touchedFiles);
+  }
+}
+function readContentBlocks(content, state) {
+  if (typeof content === "string") return content;
+  if (!Array.isArray(content)) return "";
+  const texts = [];
+  for (const part of content) {
+    if (typeof part === "string") {
+      texts.push(part);
+      continue;
+    }
+    if (typeof part !== "object" || part === null) continue;
+    const block = part;
+    if (block.type === "tool_use") {
+      recordToolArgs(block.input, state);
+    } else if (typeof block.text === "string" && block.type !== "thinking" && block.type !== "reasoning") {
+      texts.push(block.text);
+    }
+  }
+  return texts.join("\n");
+}
+function parseCursorRecordObject(rec, state) {
+  if (rec.type === "turn_ended") {
+    state.conclusions.endTurn();
+    return;
+  }
+  const nested = typeof rec.message === "object" && rec.message !== null ? rec.message : null;
+  const role = (typeof rec.role === "string" ? rec.role : void 0) ?? (typeof nested?.role === "string" ? nested.role : void 0) ?? (rec.type === 1 || rec.type === "user" ? "user" : void 0) ?? (rec.type === 2 || rec.type === "assistant" ? "assistant" : void 0);
+  const rawText = typeof rec.text === "string" && rec.text || typeof rec.message === "string" && rec.message || readContentBlocks(nested ? nested.content : rec.content, state);
+  if (role === "user" && rawText) {
+    const cleaned = cleanUserPrompt(rawText);
+    if (cleaned) {
+      state.conclusions.endTurn();
+      state.userPrompts.push(cleaned);
+    }
+  } else if (role === "assistant" && rawText) {
+    state.conclusions.say(cleanAssistantConclusion(rawText));
+    state.metricLines.push(...extractMetricLines(rawText));
+  }
+  for (const key of ["path", "filePath", "target_file", "relativeWorkspacePath", "uri"]) {
+    if (key in rec) {
+      maybeRecordRepoFile(rec[key], state.repoRoot, state.touchedFiles);
+    }
+  }
+  if (Array.isArray(rec.files)) {
+    for (const f of rec.files) {
+      if (typeof f === "string") maybeRecordRepoFile(f, state.repoRoot, state.touchedFiles);
+      else if (typeof f === "object" && f !== null && "path" in f) {
+        maybeRecordRepoFile(f.path, state.repoRoot, state.touchedFiles);
+      }
+    }
+  }
+  if (Array.isArray(rec.toolCalls)) {
+    for (const tc of rec.toolCalls) {
+      if (typeof tc === "object" && tc !== null) {
+        const obj = tc;
+        recordToolArgs(obj.args ?? obj.arguments ?? obj.input, state);
+      }
+    }
+  }
+  const exitCodeRaw = typeof rec.exitCode === "number" ? rec.exitCode : typeof rec.exit_code === "number" ? rec.exit_code : void 0;
+  const cmdStr = typeof rec.command === "string" && rec.command || typeof rec.cmd === "string" && rec.cmd || "";
+  const outputStr = typeof rec.stderr === "string" && rec.stderr || typeof rec.output === "string" && rec.output || typeof rec.stdout === "string" && rec.stdout || "";
+  if (outputStr) {
+    state.metricLines.push(...extractMetricLines(outputStr));
+  }
+  if (typeof exitCodeRaw === "number" && cmdStr) {
+    state.outcomes.record(cmdStr, exitCodeRaw, outputStr || rawText);
+  }
+}
+function sliceFromState(state, rawBytes, maxTurns) {
+  return finalizeTurnSlice(
+    {
+      userPrompts: state.userPrompts,
+      assistantConclusions: state.conclusions.finish(),
+      touchedFiles: state.touchedFiles,
+      failedCommands: state.outcomes.list(),
+      metricLines: state.metricLines,
+      rawBytes
+    },
+    maxTurns
+  );
+}
+var cursorAdapter = {
+  host: "cursor",
+  async listRecent(repoRoot, machine, limit = 6) {
+    const normRoot = safeRealpath(repoRoot);
+    const cursorHome = getCursorHome(machine);
+    const cap = Math.max(1, limit);
+    const jsonlRefs = findCursorTranscriptCandidates(normRoot, cursorHome, cap);
+    const sqliteRefs = jsonlRefs.length < cap ? findCursorSqliteCandidates(normRoot, machine, cap) : [];
+    const merged = [];
+    const seen = /* @__PURE__ */ new Set();
+    for (const ref of [...jsonlRefs, ...sqliteRefs].sort((a, b) => b.updatedAtMs - a.updatedAtMs)) {
+      if (seen.has(ref.sessionId)) continue;
+      seen.add(ref.sessionId);
+      merged.push(ref);
+      if (merged.length >= cap) break;
+    }
+    return merged;
+  },
+  async discoverLatest(repoRoot, machine) {
+    const normRoot = safeRealpath(repoRoot);
+    const cursorHome = getCursorHome(machine);
+    const jsonlRef = findCursorTranscriptCandidates(normRoot, cursorHome, 1)[0];
+    if (jsonlRef) return jsonlRef;
+    return findCursorSqliteCandidates(normRoot, machine, 1)[0] ?? null;
+  },
+  async readTailSlice(ref, maxTurns = 8) {
+    if (ref.inlinePayload && typeof ref.inlinePayload === "object") {
+      const state2 = newCursorState(ref.repoRoot);
+      const payload = ref.inlinePayload;
+      const conv = Array.isArray(payload.conversation) && payload.conversation || Array.isArray(payload.bubbles) && payload.bubbles || Array.isArray(payload.messages) && payload.messages || [];
+      for (const item of conv) {
+        if (typeof item === "object" && item !== null) {
+          parseCursorRecordObject(item, state2);
+        }
+      }
+      const inlineBytes = Buffer.byteLength(JSON.stringify(payload), "utf8");
+      return sliceFromState(state2, inlineBytes, maxTurns);
+    }
+    const rawBytes = safeStatSize(ref.sourcePath);
+    if (ref.sourcePath.endsWith(".json")) {
+      const state2 = newCursorState(ref.repoRoot);
+      try {
+        const parsed = JSON.parse(import_node_fs16.default.readFileSync(ref.sourcePath, "utf8"));
+        const arr = Array.isArray(parsed) ? parsed : typeof parsed === "object" && parsed !== null && Array.isArray(parsed.messages) ? parsed.messages : [];
+        for (const item of arr) {
+          if (typeof item === "object" && item !== null) {
+            parseCursorRecordObject(item, state2);
+          }
+        }
+      } catch {
+      }
+      return sliceFromState(state2, rawBytes, maxTurns);
+    }
+    const state = readTailAdaptive(
+      ref.sourcePath,
+      (tail) => {
+        const fresh = newCursorState(ref.repoRoot);
+        for (const line of tail.split(/\r?\n/)) {
+          const trimmed = line.trim();
+          if (!trimmed) continue;
+          try {
+            parseCursorRecordObject(JSON.parse(trimmed), fresh);
+          } catch {
+          }
+        }
+        return fresh;
+      },
+      (parsed) => parsed.userPrompts.length >= 2
+    );
+    return sliceFromState(state, rawBytes, maxTurns);
+  }
+};
+
 // src/core/adapters/antigravity.ts
 function unwrapJsonStringArg(val) {
   if (typeof val !== "string") return "";
@@ -42149,10 +42518,10 @@ function scanTranscriptForRepo(transcriptPath, repoRoot) {
 function collectBrainMarkdownArtifacts(sessionBrainDir) {
   const out = [];
   try {
-    const entries = import_node_fs16.default.readdirSync(sessionBrainDir, { withFileTypes: true });
+    const entries = import_node_fs17.default.readdirSync(sessionBrainDir, { withFileTypes: true });
     for (const ent of entries) {
       if (ent.isFile() && ent.name.endsWith(".md")) {
-        out.push(import_node_path19.default.join(sessionBrainDir, ent.name));
+        out.push(import_node_path20.default.join(sessionBrainDir, ent.name));
       }
     }
   } catch {
@@ -42251,15 +42620,138 @@ function parseAntigravityTail(tail, repoRoot) {
   }
   return state;
 }
+var TITLE_MAX_CHARS = 200;
+function readProtoQuoted(text3, start) {
+  if (text3[start] !== '"') return void 0;
+  let out = "";
+  for (let i = start + 1; i < text3.length; i++) {
+    const ch = text3[i];
+    if (ch === "\\") {
+      const next = text3[i + 1];
+      if (next === void 0) return void 0;
+      out += next === "n" ? "\n" : next === "t" ? "	" : next === "r" ? "\r" : next;
+      i++;
+      continue;
+    }
+    if (ch === '"') {
+      const title = out.replace(/\s+/g, " ").trim().slice(0, TITLE_MAX_CHARS);
+      return title || void 0;
+    }
+    out += ch;
+  }
+  return void 0;
+}
+function readProtoTitleField(text3) {
+  let from = 0;
+  while (from < text3.length) {
+    const at = text3.indexOf("title:", from);
+    if (at < 0) return void 0;
+    const before = at === 0 ? "" : text3[at - 1];
+    if (at !== 0 && before !== " " && before !== "\n" && before !== "	" && before !== "{") {
+      from = at + "title:".length;
+      continue;
+    }
+    let i = at + "title:".length;
+    while (text3[i] === " ") i++;
+    return readProtoQuoted(text3, i);
+  }
+  return void 0;
+}
+function readSideQuestionTitles(text3) {
+  const out = [];
+  const marker = "side_question_titles:{";
+  let from = 0;
+  while (from < text3.length) {
+    const at = text3.indexOf(marker, from);
+    if (at < 0) break;
+    const end = text3.indexOf("}", at);
+    if (end < 0) break;
+    const block = text3.slice(at + marker.length, end);
+    const keyAt = block.indexOf('key:"');
+    const valueAt = block.indexOf('value:"');
+    const key = keyAt >= 0 ? readProtoQuoted(block, keyAt + "key:".length) : void 0;
+    const value = valueAt >= 0 ? readProtoQuoted(block, valueAt + "value:".length) : void 0;
+    if (key && value) out.push([key, value]);
+    from = end + 1;
+  }
+  return out;
+}
+function readAnnotationFile(filePath) {
+  try {
+    return readFileHeadUtf8(filePath, 64 * 1024);
+  } catch {
+    return "";
+  }
+}
+function antigravitySummariesDbUrl(dbPath) {
+  const url2 = (0, import_node_url3.pathToFileURL)(dbPath);
+  const walSize = safeStatSize(`${dbPath}-wal`);
+  if (walSize === 0 || !import_node_fs17.default.existsSync(`${dbPath}-shm`)) {
+    url2.searchParams.set("immutable", "1");
+  } else {
+    url2.searchParams.set("mode", "ro");
+  }
+  return url2;
+}
+function loadAntigravityTitles(agHome, sessionIds) {
+  const titles = /* @__PURE__ */ new Map();
+  const dbPath = import_node_path20.default.join(agHome, "conversation_summaries.db");
+  try {
+    if (import_node_fs17.default.existsSync(dbPath)) {
+      const DatabaseSync = loadDatabaseSync();
+      if (DatabaseSync) {
+        const db = new DatabaseSync(antigravitySummariesDbUrl(dbPath), { open: true, readOnly: true });
+        try {
+          const rows = db.prepare("SELECT conversation_id, title FROM conversation_summaries WHERE title != ''").all();
+          for (const row of rows) {
+            if (typeof row.conversation_id !== "string" || typeof row.title !== "string") continue;
+            const title = row.title.replace(/\s+/g, " ").trim().slice(0, TITLE_MAX_CHARS);
+            if (title) titles.set(row.conversation_id, title);
+          }
+        } finally {
+          db.close();
+        }
+      }
+    }
+  } catch {
+  }
+  const missing = new Set(sessionIds.filter((id) => !titles.has(id)));
+  if (missing.size === 0) return titles;
+  const dir = import_node_path20.default.join(agHome, "annotations");
+  for (const id of missing) {
+    const own2 = readProtoTitleField(readAnnotationFile(import_node_path20.default.join(dir, `${id}.pbtxt`)));
+    if (own2) {
+      titles.set(id, own2);
+      missing.delete(id);
+    }
+  }
+  if (missing.size === 0) return titles;
+  let names = [];
+  try {
+    names = import_node_fs17.default.readdirSync(dir);
+  } catch {
+    return titles;
+  }
+  for (const name of names) {
+    if (!name.endsWith(".pbtxt")) continue;
+    for (const [id, title] of readSideQuestionTitles(readAnnotationFile(import_node_path20.default.join(dir, name)))) {
+      if (!missing.has(id)) continue;
+      titles.set(id, title);
+      missing.delete(id);
+    }
+    if (missing.size === 0) break;
+  }
+  return titles;
+}
 var antigravityAdapter = {
   host: "antigravity",
   async listRecent(repoRoot, machine, limit = 6) {
     const normRoot = safeRealpath(repoRoot);
     const agHome = getAntigravityHome(machine);
-    const brainDir = import_node_path19.default.join(agHome, "brain");
+    const brainDir = import_node_path20.default.join(agHome, "brain");
     let entries;
     try {
-      entries = import_node_fs16.default.readdirSync(brainDir, { withFileTypes: true });
+      entries = import_node_fs17.default.readdirSync(brainDir, { withFileTypes: true });
     } catch {
       return [];
     }
@@ -42268,10 +42760,10 @@ var antigravityAdapter = {
     for (const ent of entries) {
       if (!ent.isDirectory() || ent.name.startsWith(".")) continue;
       if (excludeConvId && ent.name === excludeConvId) continue;
-      const sessionDir = import_node_path19.default.join(brainDir, ent.name);
-      const transcriptPath = import_node_path19.default.join(sessionDir, ".system_generated", "logs", "transcript.jsonl");
+      const sessionDir = import_node_path20.default.join(brainDir, ent.name);
+      const transcriptPath = import_node_path20.default.join(sessionDir, ".system_generated", "logs", "transcript.jsonl");
       try {
-        const st = import_node_fs16.default.statSync(transcriptPath);
+        const st = import_node_fs17.default.statSync(transcriptPath);
         candidates.push({
           sessionId: ent.name,
           transcriptPath,
@@ -42300,6 +42792,11 @@ var antigravityAdapter = {
       } catch {
       }
     }
+    const titles = loadAntigravityTitles(agHome, out.map((ref) => ref.sessionId));
+    for (const ref of out) {
+      const title = titles.get(ref.sessionId);
+      if (title) ref.titleHint = title;
+    }
     return out;
   },
   async discoverLatest(repoRoot, machine) {
@@ -42317,7 +42814,7 @@ var antigravityAdapter = {
       for (const artPath of ref.artifactPaths.slice(0, 4)) {
         const summary = readMarkdownSummaryLines(artPath, 10);
         if (summary) {
-          artifactSummaries.push(`[${import_node_path19.default.basename(artPath)}]
+          artifactSummaries.push(`[${import_node_path20.default.basename(artPath)}]
 ${summary}`);
         }
       }
@@ -42338,8 +42835,8 @@ ${summary}`);
 };
 
 // src/core/adapters/claude-code.ts
-var import_node_fs17 = __toESM(require("node:fs"), 1);
-var import_node_path20 = __toESM(require("node:path"), 1);
+var import_node_fs18 = __toESM(require("node:fs"), 1);
+var import_node_path21 = __toESM(require("node:path"), 1);
 function buildClaudeSlugCandidates(repoRoot) {
   const real = safeRealpath(repoRoot);
   const slashDash = real.replace(/[\\/:]+/g, "-");
@@ -42356,20 +42853,20 @@ function listTopJsonlFiles(dir) {
   const out = [];
   let entries;
   try {
-    entries = import_node_fs17.default.readdirSync(dir, { withFileTypes: true });
+    entries = import_node_fs18.default.readdirSync(dir, { withFileTypes: true });
   } catch {
     return out;
   }
   for (const ent of entries) {
     if (!ent.isFile() || !ent.name.endsWith(".jsonl")) continue;
     if (ent.name.startsWith("agent-")) continue;
-    const full = import_node_path20.default.join(dir, ent.name);
+    const full = import_node_path21.default.join(dir, ent.name);
     try {
-      const st = import_node_fs17.default.statSync(full);
+      const st = import_node_fs18.default.statSync(full);
       out.push({
         filePath: full,
         mtimeMs: st.mtimeMs,
-        sessionId: import_node_path20.default.basename(ent.name, ".jsonl")
+        sessionId: import_node_path21.default.basename(ent.name, ".jsonl")
       });
     } catch {
     }
@@ -42524,10 +43021,10 @@ function parseClaudeTail(tail, repoRoot) {
   return state;
 }
 function readClaudeCustomTitle(filePath, sessionId) {
-  const titleFile = import_node_path20.default.join(import_node_path20.default.dirname(filePath), sessionId, "custom-title.json");
+  const titleFile = import_node_path21.default.join(import_node_path21.default.dirname(filePath), sessionId, "custom-title.json");
   try {
-    if (!import_node_fs17.default.existsSync(titleFile)) return void 0;
-    const parsed = JSON.parse(import_node_fs17.default.readFileSync(titleFile, "utf8"));
+    if (!import_node_fs18.default.existsSync(titleFile)) return void 0;
+    const parsed = JSON.parse(import_node_fs18.default.readFileSync(titleFile, "utf8"));
     const t = typeof parsed.customTitle === "string" && parsed.customTitle.trim() || typeof parsed.title === "string" && parsed.title.trim() || "";
     return t || void 0;
   } catch {
@@ -42538,10 +43035,10 @@ var claudeCodeAdapter = {
   host: "claude-code",
   async listRecent(repoRoot, machine, limit = 6) {
     const normRoot = safeRealpath(repoRoot);
-    const projectsDir = import_node_path20.default.join(getClaudeHome(machine), "projects");
+    const projectsDir = import_node_path21.default.join(getClaudeHome(machine), "projects");
     let projectDirs;
     try {
-      projectDirs = import_node_fs17.default.readdirSync(projectsDir, { withFileTypes: true });
+      projectDirs = import_node_fs18.default.readdirSync(projectsDir, { withFileTypes: true });
     } catch {
       return [];
     }
@@ -42552,7 +43049,7 @@ var claudeCodeAdapter = {
     for (const ent of projectDirs) {
       if (!ent.isDirectory() || ent.name.startsWith(".")) continue;
       const lower = ent.name.toLowerCase();
-      const files = listTopJsonlFiles(import_node_path20.default.join(projectsDir, ent.name));
+      const files = listTopJsonlFiles(import_node_path21.default.join(projectsDir, ent.name));
       if (slugCandidates.has(lower)) {
         related.push(...files.map((f) => ({ ...f, trusted: true })));
       } else if (prefixCandidates.some((prefix) => lower.startsWith(prefix))) {
@@ -42625,14 +43122,14 @@ var claudeCodeAdapter = {
 };
 
 // src/core/adapters/codex.ts
-var import_node_fs18 = __toESM(require("node:fs"), 1);
-var import_node_path21 = __toESM(require("node:path"), 1);
+var import_node_fs19 = __toESM(require("node:fs"), 1);
+var import_node_path22 = __toESM(require("node:path"), 1);
 var CODEX_SESSION_FILE_RE = /\.jsonl(?:\.zstd?)?$/i;
 function collectRecentCodexFiles(dir, sink, maxFiles = 40, maxDepth = 4) {
   if (maxDepth < 0 || sink.length >= maxFiles) return;
   let entries;
   try {
-    entries = import_node_fs18.default.readdirSync(dir, { withFileTypes: true });
+    entries = import_node_fs19.default.readdirSync(dir, { withFileTypes: true });
   } catch {
     return;
   }
@@ -42640,7 +43137,7 @@ function collectRecentCodexFiles(dir, sink, maxFiles = 40, maxDepth = 4) {
   for (const ent of entries) {
     if (sink.length >= maxFiles) break;
     if (ent.name.startsWith(".")) continue;
-    const full = import_node_path21.default.join(dir, ent.name);
+    const full = import_node_path22.default.join(dir, ent.name);
     if (ent.isFile() && CODEX_SESSION_FILE_RE.test(ent.name)) {
       sink.push(full);
     } else if (ent.isDirectory() && maxDepth > 0) {
@@ -42865,13 +43362,13 @@ var codexAdapter = {
   host: "codex",
   async listRecent(repoRoot, machine, limit = 6) {
     const normRoot = safeRealpath(repoRoot);
-    const sessionsDir = import_node_path21.default.join(getCodexHome(machine), "sessions");
-    if (!import_node_fs18.default.existsSync(sessionsDir)) return [];
+    const sessionsDir = import_node_path22.default.join(getCodexHome(machine), "sessions");
+    if (!import_node_fs19.default.existsSync(sessionsDir)) return [];
     const rawFiles = [];
     collectRecentCodexFiles(sessionsDir, rawFiles, Math.max(40, limit * 8), 4);
     const statFiles = rawFiles.map((filePath) => {
       try {
-        return { filePath, mtimeMs: import_node_fs18.default.statSync(filePath).mtimeMs };
+        return { filePath, mtimeMs: import_node_fs19.default.statSync(filePath).mtimeMs };
       } catch {
         return null;
       }
@@ -42882,7 +43379,7 @@ var codexAdapter = {
     for (const cand of statFiles) {
       const meta3 = readCodexSessionMeta(cand.filePath);
       if (meta3.cwd && pathsMatchRepo(meta3.cwd, normRoot)) {
-        const sessionId = meta3.sessionId || import_node_path21.default.basename(cand.filePath).replace(CODEX_SESSION_FILE_RE, "");
+        const sessionId = meta3.sessionId || import_node_path22.default.basename(cand.filePath).replace(CODEX_SESSION_FILE_RE, "");
         if (seenIds.has(sessionId)) continue;
         seenIds.add(sessionId);
         out.push({
@@ -42926,355 +43423,6 @@ var codexAdapter = {
       },
       maxTurns
     );
-  }
-};
-
-// src/core/adapters/cursor.ts
-var import_node_fs19 = __toESM(require("node:fs"), 1);
-var import_node_path22 = __toESM(require("node:path"), 1);
-function listJsonlFilesRecursive(dir, maxDepth = 2) {
-  const out = [];
-  if (maxDepth < 0) return out;
-  let entries;
-  try {
-    entries = import_node_fs19.default.readdirSync(dir, { withFileTypes: true });
-  } catch {
-    return out;
-  }
-  for (const ent of entries) {
-    const full = import_node_path22.default.join(dir, ent.name);
-    if (ent.isFile() && (ent.name.endsWith(".jsonl") || ent.name.endsWith(".json"))) {
-      out.push(full);
-    } else if (ent.isDirectory() && maxDepth > 0) {
-      out.push(...listJsonlFilesRecursive(full, maxDepth - 1));
-    }
-  }
-  return out;
-}
-function isMainTranscript(filePath, transcriptsDir) {
-  const parent = import_node_path22.default.dirname(filePath);
-  if (parent === transcriptsDir) return true;
-  return import_node_path22.default.dirname(parent) === transcriptsDir && import_node_path22.default.basename(filePath, import_node_path22.default.extname(filePath)) === import_node_path22.default.basename(parent);
-}
-function findCursorTranscriptCandidates(repoRoot, cursorHome, limit = 6) {
-  const projectsDir = import_node_path22.default.join(cursorHome, "projects");
-  let projectEntries;
-  try {
-    projectEntries = import_node_fs19.default.readdirSync(projectsDir, { withFileTypes: true });
-  } catch {
-    return [];
-  }
-  const encodedWithDash = encodeCursorProjectDirName(repoRoot);
-  const encodedNoDash = encodedWithDash.replace(/^-+/, "");
-  const candidates = /* @__PURE__ */ new Set([
-    encodedWithDash.toLowerCase(),
-    encodedNoDash.toLowerCase()
-  ]);
-  const found = [];
-  for (const ent of projectEntries) {
-    if (!ent.isDirectory()) continue;
-    const lower = ent.name.toLowerCase();
-    if (!candidates.has(lower)) continue;
-    const transcriptsDir = import_node_path22.default.join(projectsDir, ent.name, "agent-transcripts");
-    const files = listJsonlFilesRecursive(transcriptsDir, 2).filter((f) => isMainTranscript(f, transcriptsDir));
-    for (const f of files) {
-      try {
-        const st = import_node_fs19.default.statSync(f);
-        found.push({
-          filePath: f,
-          mtimeMs: st.mtimeMs,
-          sessionId: import_node_path22.default.basename(f, import_node_path22.default.extname(f))
-        });
-      } catch {
-      }
-    }
-  }
-  found.sort((a, b) => b.mtimeMs - a.mtimeMs);
-  const out = [];
-  const seen = /* @__PURE__ */ new Set();
-  for (const item of found) {
-    if (seen.has(item.sessionId)) continue;
-    seen.add(item.sessionId);
-    out.push({
-      host: "cursor",
-      sessionId: item.sessionId,
-      repoRoot,
-      updatedAtMs: item.mtimeMs,
-      sourcePath: item.filePath
-    });
-    if (out.length >= limit) break;
-  }
-  return out;
-}
-function loadDatabaseSync() {
-  try {
-    const getBuiltin = process.getBuiltinModule;
-    if (typeof getBuiltin !== "function") return null;
-    const mod = getBuiltin.call(process, "node:sqlite");
-    return typeof mod?.DatabaseSync === "function" ? mod.DatabaseSync : null;
-  } catch {
-    return null;
-  }
-}
-function queryVscdbReadOnly(dbPath, repoRoot, limit = 6) {
-  try {
-    if (!import_node_fs19.default.existsSync(dbPath)) return [];
-    const DatabaseSync = loadDatabaseSync();
-    if (!DatabaseSync) return [];
-    const dbStat = import_node_fs19.default.statSync(dbPath);
-    const db = new DatabaseSync(dbPath, { open: true, readOnly: true });
-    try {
-      const tables = db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('cursorDiskKV', 'ItemTable')").all();
-      const matches = [];
-      const rootNorm = repoRoot ? normalizePathKey(repoRoot) : null;
-      for (const { name: tableName } of tables) {
-        const rows = db.prepare(
-          // 最近写入的在前：全局库里可能有几千条，不排序的话取到的 50 条和"最近"无关
-          `SELECT key, value FROM ${tableName} WHERE key LIKE 'composerData:%' OR key = 'composer.composerData' ORDER BY rowid DESC LIMIT 50`
-        ).all();
-        for (const row of rows) {
-          const textVal = typeof row.value === "string" ? row.value : Buffer.from(row.value).toString("utf8");
-          if (!textVal) continue;
-          if (rootNorm && !textVal.replace(/\\/g, "/").toLowerCase().includes(rootNorm.toLowerCase())) {
-            continue;
-          }
-          try {
-            const parsed = JSON.parse(textVal);
-            const tsRaw = typeof parsed.lastUpdatedAt === "number" && parsed.lastUpdatedAt || typeof parsed.updatedAt === "number" && parsed.updatedAt || typeof parsed.createdAt === "number" && parsed.createdAt || dbStat.mtimeMs;
-            const sessionId = typeof parsed.composerId === "string" && parsed.composerId || row.key.replace(/^composerData:/, "") || "cursor-composer";
-            const titleHint = typeof parsed.name === "string" && parsed.name.trim() || typeof parsed.title === "string" && parsed.title.trim() || void 0;
-            matches.push({
-              sessionId,
-              updatedAtMs: tsRaw,
-              dbPath,
-              ...titleHint ? { titleHint } : {},
-              payload: parsed
-            });
-          } catch {
-          }
-        }
-      }
-      matches.sort((a, b) => b.updatedAtMs - a.updatedAtMs);
-      return matches.slice(0, limit);
-    } finally {
-      db.close();
-    }
-  } catch {
-    return [];
-  }
-}
-function findCursorSqliteCandidates(repoRoot, machine, limit = 6) {
-  const userDir = getCursorUserDir(machine);
-  const wsStorageDir = import_node_path22.default.join(userDir, "workspaceStorage");
-  const matches = [];
-  try {
-    const entries = import_node_fs19.default.readdirSync(wsStorageDir, { withFileTypes: true });
-    for (const ent of entries) {
-      if (!ent.isDirectory()) continue;
-      const wsJsonPath = import_node_path22.default.join(wsStorageDir, ent.name, "workspace.json");
-      try {
-        const wsJson = JSON.parse(import_node_fs19.default.readFileSync(wsJsonPath, "utf8"));
-        const folderUri = wsJson.folder || wsJson.workspace;
-        if (!folderUri || !pathsMatchRepo(folderUri, repoRoot)) continue;
-        const dbPath = import_node_path22.default.join(wsStorageDir, ent.name, "state.vscdb");
-        matches.push(...queryVscdbReadOnly(dbPath, null, limit));
-      } catch {
-      }
-    }
-  } catch {
-  }
-  if (matches.length === 0) {
-    const globalDbPath = import_node_path22.default.join(userDir, "globalStorage", "state.vscdb");
-    matches.push(...queryVscdbReadOnly(globalDbPath, repoRoot, limit));
-  }
-  matches.sort((a, b) => b.updatedAtMs - a.updatedAtMs);
-  const out = [];
-  const seen = /* @__PURE__ */ new Set();
-  for (const m of matches) {
-    if (seen.has(m.sessionId)) continue;
-    seen.add(m.sessionId);
-    out.push({
-      host: "cursor",
-      sessionId: m.sessionId,
-      repoRoot,
-      updatedAtMs: m.updatedAtMs,
-      sourcePath: m.dbPath,
-      ...m.titleHint ? { titleHint: m.titleHint } : {},
-      inlinePayload: m.payload
-    });
-    if (out.length >= limit) break;
-  }
-  return out;
-}
-function newCursorState(repoRoot) {
-  return {
-    repoRoot,
-    userPrompts: [],
-    conclusions: new ConclusionCollector(),
-    touchedFiles: /* @__PURE__ */ new Set(),
-    outcomes: new CommandOutcomes(),
-    metricLines: []
-  };
-}
-var FILE_ARG_KEYS = ["path", "file_path", "target_file", "filePath", "target_notebook", "relativeWorkspacePath"];
-function recordToolArgs(args, state) {
-  if (typeof args !== "object" || args === null) return;
-  const obj = args;
-  for (const k of FILE_ARG_KEYS) {
-    maybeRecordRepoFile(obj[k], state.repoRoot, state.touchedFiles);
-  }
-}
-function readContentBlocks(content, state) {
-  if (typeof content === "string") return content;
-  if (!Array.isArray(content)) return "";
-  const texts = [];
-  for (const part of content) {
-    if (typeof part === "string") {
-      texts.push(part);
-      continue;
-    }
-    if (typeof part !== "object" || part === null) continue;
-    const block = part;
-    if (block.type === "tool_use") {
-      recordToolArgs(block.input, state);
-    } else if (typeof block.text === "string" && block.type !== "thinking" && block.type !== "reasoning") {
-      texts.push(block.text);
-    }
-  }
-  return texts.join("\n");
-}
-function parseCursorRecordObject(rec, state) {
-  if (rec.type === "turn_ended") {
-    state.conclusions.endTurn();
-    return;
-  }
-  const nested = typeof rec.message === "object" && rec.message !== null ? rec.message : null;
-  const role = (typeof rec.role === "string" ? rec.role : void 0) ?? (typeof nested?.role === "string" ? nested.role : void 0) ?? (rec.type === 1 || rec.type === "user" ? "user" : void 0) ?? (rec.type === 2 || rec.type === "assistant" ? "assistant" : void 0);
-  const rawText = typeof rec.text === "string" && rec.text || typeof rec.message === "string" && rec.message || readContentBlocks(nested ? nested.content : rec.content, state);
-  if (role === "user" && rawText) {
-    const cleaned = cleanUserPrompt(rawText);
-    if (cleaned) {
-      state.conclusions.endTurn();
-      state.userPrompts.push(cleaned);
-    }
-  } else if (role === "assistant" && rawText) {
-    state.conclusions.say(cleanAssistantConclusion(rawText));
-    state.metricLines.push(...extractMetricLines(rawText));
-  }
-  for (const key of ["path", "filePath", "target_file", "relativeWorkspacePath", "uri"]) {
-    if (key in rec) {
-      maybeRecordRepoFile(rec[key], state.repoRoot, state.touchedFiles);
-    }
-  }
-  if (Array.isArray(rec.files)) {
-    for (const f of rec.files) {
-      if (typeof f === "string") maybeRecordRepoFile(f, state.repoRoot, state.touchedFiles);
-      else if (typeof f === "object" && f !== null && "path" in f) {
-        maybeRecordRepoFile(f.path, state.repoRoot, state.touchedFiles);
-      }
-    }
-  }
-  if (Array.isArray(rec.toolCalls)) {
-    for (const tc of rec.toolCalls) {
-      if (typeof tc === "object" && tc !== null) {
-        const obj = tc;
-        recordToolArgs(obj.args ?? obj.arguments ?? obj.input, state);
-      }
-    }
-  }
-  const exitCodeRaw = typeof rec.exitCode === "number" ? rec.exitCode : typeof rec.exit_code === "number" ? rec.exit_code : void 0;
-  const cmdStr = typeof rec.command === "string" && rec.command || typeof rec.cmd === "string" && rec.cmd || "";
-  const outputStr = typeof rec.stderr === "string" && rec.stderr || typeof rec.output === "string" && rec.output || typeof rec.stdout === "string" && rec.stdout || "";
-  if (outputStr) {
-    state.metricLines.push(...extractMetricLines(outputStr));
-  }
-  if (typeof exitCodeRaw === "number" && cmdStr) {
-    state.outcomes.record(cmdStr, exitCodeRaw, outputStr || rawText);
-  }
-}
-function sliceFromState(state, rawBytes, maxTurns) {
-  return finalizeTurnSlice(
-    {
-      userPrompts: state.userPrompts,
-      assistantConclusions: state.conclusions.finish(),
-      touchedFiles: state.touchedFiles,
-      failedCommands: state.outcomes.list(),
-      metricLines: state.metricLines,
-      rawBytes
-    },
-    maxTurns
-  );
-}
-var cursorAdapter = {
-  host: "cursor",
-  async listRecent(repoRoot, machine, limit = 6) {
-    const normRoot = safeRealpath(repoRoot);
-    const cursorHome = getCursorHome(machine);
-    const cap = Math.max(1, limit);
-    const jsonlRefs = findCursorTranscriptCandidates(normRoot, cursorHome, cap);
-    const sqliteRefs = jsonlRefs.length < cap ? findCursorSqliteCandidates(normRoot, machine, cap) : [];
-    const merged = [];
-    const seen = /* @__PURE__ */ new Set();
-    for (const ref of [...jsonlRefs, ...sqliteRefs].sort((a, b) => b.updatedAtMs - a.updatedAtMs)) {
-      if (seen.has(ref.sessionId)) continue;
-      seen.add(ref.sessionId);
-      merged.push(ref);
-      if (merged.length >= cap) break;
-    }
-    return merged;
-  },
-  async discoverLatest(repoRoot, machine) {
-    const normRoot = safeRealpath(repoRoot);
-    const cursorHome = getCursorHome(machine);
-    const jsonlRef = findCursorTranscriptCandidates(normRoot, cursorHome, 1)[0];
-    if (jsonlRef) return jsonlRef;
-    return findCursorSqliteCandidates(normRoot, machine, 1)[0] ?? null;
-  },
-  async readTailSlice(ref, maxTurns = 8) {
-    if (ref.inlinePayload && typeof ref.inlinePayload === "object") {
-      const state2 = newCursorState(ref.repoRoot);
-      const payload = ref.inlinePayload;
-      const conv = Array.isArray(payload.conversation) && payload.conversation || Array.isArray(payload.bubbles) && payload.bubbles || Array.isArray(payload.messages) && payload.messages || [];
-      for (const item of conv) {
-        if (typeof item === "object" && item !== null) {
-          parseCursorRecordObject(item, state2);
-        }
-      }
-      const inlineBytes = Buffer.byteLength(JSON.stringify(payload), "utf8");
-      return sliceFromState(state2, inlineBytes, maxTurns);
-    }
-    const rawBytes = safeStatSize(ref.sourcePath);
-    if (ref.sourcePath.endsWith(".json")) {
-      const state2 = newCursorState(ref.repoRoot);
-      try {
-        const parsed = JSON.parse(import_node_fs19.default.readFileSync(ref.sourcePath, "utf8"));
-        const arr = Array.isArray(parsed) ? parsed : typeof parsed === "object" && parsed !== null && Array.isArray(parsed.messages) ? parsed.messages : [];
-        for (const item of arr) {
-          if (typeof item === "object" && item !== null) {
-            parseCursorRecordObject(item, state2);
-          }
-        }
-      } catch {
-      }
-      return sliceFromState(state2, rawBytes, maxTurns);
-    }
-    const state = readTailAdaptive(
-      ref.sourcePath,
-      (tail) => {
-        const fresh = newCursorState(ref.repoRoot);
-        for (const line of tail.split(/\r?\n/)) {
-          const trimmed = line.trim();
-          if (!trimmed) continue;
-          try {
-            parseCursorRecordObject(JSON.parse(trimmed), fresh);
-          } catch {
-          }
-        }
-        return fresh;
-      },
-      (parsed) => parsed.userPrompts.length >= 2
-    );
-    return sliceFromState(state, rawBytes, maxTurns);
   }
 };
 

@@ -1,7 +1,7 @@
 {
   "name": "warmpass",
   "displayName": "AI Context & Session Memory · WarmPass",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "AI context & session memory across Cursor, Claude Code, Codex & VS Code: skip cold starts and 100k-token chat pastes by distilling local logs into <1,500-token capsules so your next agent resumes instantly, 100% locally.",
   "author": {
     "name": "Zhiyuan Vision",
@@ -43,5 +43,8 @@
     "warmpass"
   ],
   "skills": "./skills/warmpass",
-  "repository": "https://github.com/zhiyuanvision-lang/WarmPass"
+  "repository": "https://github.com/zhiyuanvision-lang/WarmPass",
+  "mcpServers": "./mcp.json",
+  "logo": "./packages/claude-plugin/.claude-plugin/icon.png",
+  "commands": "./commands"
 }
