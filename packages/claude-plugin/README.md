@@ -1,6 +1,6 @@
-# AI Context & Session Memory · WarmPass
+# AI Chat History & Session Handoff · WarmPass
 
-AI context & session memory across Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity: skip cold starts and 100k-token chat pastes by distilling local session logs into structured memory capsules under 1,500 tokens — goal, locked decisions, dead ends, uncommitted files, next step — 100% locally.
+AI chat history and session handoff across Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity: skip cold starts and 100k-token chat pastes by distilling local session logs into structured memory capsules under 1,500 tokens — goal, locked decisions, dead ends, uncommitted files, next step — 100% locally.
 
 ## Documentation & Host Integrations
 

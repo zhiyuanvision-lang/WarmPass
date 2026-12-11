@@ -1,6 +1,6 @@
 {
-  "displayName": "AI Context & Session Memory · WarmPass",
-  "description": "AI context & session memory across Cursor, Claude Code, Codex & VS Code: skip cold starts and 100k-token chat pastes by distilling local logs into <1,500-token capsules so your next agent resumes instantly, 100% locally.",
+  "displayName": "AI Chat History & Session Handoff · WarmPass",
+  "description": "AI chat history and session handoff for coding agents: resume session context from Claude Code, Codex, Cursor, VS Code or Antigravity, switch agent without pasting transcripts, and keep session memory in a local capsule under 1,500 tokens.",
   "warmpass.openReview.title": "WarmPass: Open the Handoff Review",
   "warmpass.pullAndInject.title": "WarmPass: Pull Another Agent's Session into This Chat",
   "warmpass.rateExtension.title": "WarmPass: Rate 5 Stars ⭐",

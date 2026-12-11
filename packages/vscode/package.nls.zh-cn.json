@@ -1,6 +1,6 @@
 {
-  "displayName": "AI 上下文与对话记忆同步 · WarmPass",
-  "description": "AI 上下文与对话记忆同步工具：告别换工具从头讲或贴十万 Token 旧对话，将 Cursor、Claude Code、Codex、VS Code 会话压成 <1500 Token 摘要秒级续聊，100% 本机只读。",
+  "displayName": "AI 对话历史续聊与会话迁移 · WarmPass",
+  "description": "AI 对话历史续聊与会话迁移：列出 Claude Code、Codex、Cursor、VS Code 的历史对话，选一个做会话接力、换工具接着做，只带不超过 1500 Token 的上下文记忆摘要，本机只读。",
   "warmpass.openReview.title": "WarmPass: 打开 3 秒防毒审阅面板",
   "warmpass.pullAndInject.title": "WarmPass: 提取外部现场并注入当前会话",
   "warmpass.rateExtension.title": "WarmPass: 五星好评鼓励 ⭐",

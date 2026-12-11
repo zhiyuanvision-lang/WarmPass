@@ -8769,7 +8769,7 @@ function applyPromoEvent(state, id, event, form, now, app) {
 // ../../packages/kit-core/dist/products.generated.js
 var GENERATED_PRODUCTS = [
   { id: "archlens", name: "ArchLens", homeDir: ".archlens" },
-  { id: "bothpage", name: "BothPage", homeDir: ".bothpage" },
+  { id: "bothpage", name: "NoteButler", homeDir: ".bothpage" },
   { id: "claimdiff", name: "ClaimDiff", homeDir: ".claimdiff" },
   { id: "domcraft", name: "DomCraft", homeDir: ".domcraft" },
   { id: "glotgrid", name: "GlotGrid", homeDir: ".glotgrid" },
@@ -10931,7 +10931,7 @@ var import_node_path14 = require("node:path");
 // package.json
 var package_default = {
   name: "warmpass",
-  version: "0.1.4",
+  version: "0.1.5",
   private: true,
   type: "module",
   description: "Cross-agent handoff engine and MCP server: turns the last coding session's local log into a capsule under 1,500 tokens for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.",
@@ -11225,7 +11225,7 @@ function renderDshSkillMarkdown(nodeCommand, installedProgram) {
     "description: Rescue and inject live cross-agent coding or ML research handoff capsules (< 1,500 tokens) across Cursor, Claude Code, Codex, DeepSeek Harness (dsh), VS Code, and Antigravity. Use when the user asks to continue interrupted work from another IDE/agent, recover after a 429 rate limit, or pull a WarmPass handoff capsule.",
     "---",
     "",
-    "# AI Context & Session Memory \xB7 WarmPass Skill (DeepSeek Harness)",
+    "# AI Chat History & Session Handoff \xB7 WarmPass Skill (DeepSeek Harness)",
     "",
     "1. **Preview & List Parallel Sessions (`peek`)**:",
     `   - Run \`${cli} peek --repo "<current workspace root>" --exclude-host deepseek-harness --json\` to inspect recent sessions and \`candidates[]\` across coding agents (read-only, zero-token).`,

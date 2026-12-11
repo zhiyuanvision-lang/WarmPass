@@ -1,8 +1,8 @@
-# AI 上下文与对话记忆同步 · WarmPass
+# AI 对话历史续聊与会话迁移 · WarmPass
 
-![AI 上下文与对话记忆同步 · WarmPass 两步精准续聊演示](https://www.zhiyuanv.com/gifs/demo-warmpass-zh.gif)
+![AI 对话历史续聊与会话迁移 · WarmPass 两步精准续聊演示](https://www.zhiyuanv.com/gifs/demo-warmpass-zh.gif)
 
-AI 上下文与对话记忆同步工具：告别换工具从头讲或粘贴十万 Token 旧对话，从 Cursor、Claude Code、Codex、VS Code 或 Antigravity 切换到 DeepSeek Harness 时，自动将本机会话日志提炼为不超过 1,500 Token 的记忆摘要（目标、已定架构约束、已排雷死胡同、未提交文件与下一步），审阅后秒级续聊，100% 本机只读。
+AI 对话历史续聊与会话迁移工具：告别换工具从头讲或粘贴十万 Token 旧对话，从 Cursor、Claude Code、Codex、VS Code 或 Antigravity 切换到 DeepSeek Harness 时，自动将本机会话日志提炼为不超过 1,500 Token 的记忆摘要（目标、已定架构约束、已排雷死胡同、未提交文件与下一步），审阅后秒级续聊，100% 本机只读。
 
 - 100% 本机处理与密钥脱敏，代码与对话不出本机
 - 支持软件工程与算法科研双模蒸馏，自动保留死胡同避坑记录

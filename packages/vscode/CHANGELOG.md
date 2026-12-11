@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5 (2026-12-10)
+
+- **New name**: the listing is now "AI Chat History & Session Handoff · WarmPass". The description and keywords use the words people search for (chat history, session handoff, resume session) on every store and directory. Package names, commands and your licence are unchanged.
+
 ## 0.1.4 (2026-12-09)
 
 - Antigravity sessions show their host titles, with an Antigravity sidecar and a `/warmpass-resume` command.
